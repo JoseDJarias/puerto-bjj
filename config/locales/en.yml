@@ -29,3 +29,10 @@
 
 en:
   hello: "Hello world"
+  public:
+    layout:
+      developed_by: "Developed by"
+      agency_banner:
+        tagline: "Web Development, Local SEO & Custom Software in Costa Rica"
+        cta_whatsapp: "Quote web project"
+

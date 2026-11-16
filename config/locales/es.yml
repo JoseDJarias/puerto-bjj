@@ -51,7 +51,9 @@ es:
   footer:
     tagline: "Jiu-Jitsu, Boxeo y MMA en El Roble, Puntarenas. Desde 2020."
     follow: "Síguenos"
-    rights: "Todos los derechos reservados."
+    rights: "Todos los derechos reservados"
+    badge_location: "El Roble, Puntarenas"
+    badge_trial: "Primera clase gratis"
     instagram: "Instagram"
     facebook: "Facebook"
     whatsapp: "WhatsApp"
@@ -330,6 +332,10 @@ es:
         - { title: "Atención personalizada", text: "Corrección técnica inmediata y enfoque en tus puntos débiles." }
         - { title: "Ritmo adaptado", text: "Progresión ajustada a tu nivel, condición física y metas específicas." }
         - { title: "Flexibilidad de agenda", text: "Sesiones programadas según tu disponibilidad de tiempo." }
-
-
+  public:
+    layout:
+      developed_by: "Desarrollado por"
+      agency_banner:
+        tagline: "Desarrollo Web, SEO Local & Software a Medida en Costa Rica"
+        cta_whatsapp: "Cotizar proyecto web"
 
