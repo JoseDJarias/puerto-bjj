@@ -15,5 +15,7 @@ class PagesControllerTest < ActionDispatch::IntegrationTest
     get "/program/kids?from=home"
     assert_response :success
     assert_select 'link[rel="canonical"][href="http://www.example.com/program/kids"]'
+    assert_includes response.headers["Content-Security-Policy"], "script-src 'self' https: 'nonce-"
+    assert_equal "same-origin-allow-popups", response.headers["Cross-Origin-Opener-Policy"]
   end
 end
