@@ -11,7 +11,7 @@ Rails.application.configure do
     policy.font_src        :self, :https, :data, "https://fonts.gstatic.com"
     policy.img_src         :self, :https, :data
     policy.object_src      :none
-    policy.script_src      :self, :https
+    policy.script_src      :self, :strict_dynamic, :unsafe_inline
     policy.style_src       :self, :https, :unsafe_inline, "https://fonts.googleapis.com"
     policy.frame_src       :self, "https://www.google.com", "https://maps.google.com"
     policy.frame_ancestors :self

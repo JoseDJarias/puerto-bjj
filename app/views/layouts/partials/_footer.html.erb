@@ -17,16 +17,16 @@
   </div>
 
   <div class="mx-auto w-full max-w-7xl px-3.5 sm:px-6 lg:px-8">
-    <div class="flex flex-col gap-4 border-t border-white/10 py-6 text-[10px] font-semibold uppercase tracking-[0.2em] text-neutral-500 sm:flex-row sm:items-center sm:justify-between">
+    <div class="flex flex-col gap-4 border-t border-white/10 py-6 text-[10px] font-semibold uppercase tracking-[0.2em] text-neutral-400 sm:flex-row sm:items-center sm:justify-between">
       <p>
         &copy; <%= Time.zone.now.year %> <%= t("academy.name") %> &bull; <%= t("footer.rights") %>
       </p>
-      <div class="flex flex-wrap items-center gap-4 text-neutral-400">
+      <div class="flex flex-wrap items-center gap-4 text-neutral-300">
         <span class="inline-flex items-center gap-2">
           <span class="size-1.5 rounded-full bg-blood"></span>
           <%= t("footer.badge_location", default: "El Roble, Puntarenas") %>
         </span>
-        <span class="text-neutral-700">&bull;</span>
+        <span class="text-neutral-500" aria-hidden="true">&bull;</span>
         <span class="inline-flex items-center gap-2">
           <span class="size-1.5 rounded-full bg-blood"></span>
           <%= t("footer.badge_trial", default: "Primera clase gratis") %>
@@ -36,18 +36,18 @@
   </div>
 
   <%# DELTAORIONIS.DEV SIGNATURE BANNER %>
-  <div class="bg-[#050505] font-sans text-neutral-500">
+  <div class="bg-[#050505] font-sans text-neutral-400">
     <div class="mx-auto flex w-full max-w-7xl flex-col items-center justify-between gap-4 px-3.5 py-4 text-[11px] sm:flex-row sm:px-6 lg:px-8">
       <div class="flex flex-wrap items-center justify-center gap-2 text-center sm:justify-start sm:text-left">
-        <span class="text-neutral-500"><%= t("public.layout.developed_by", default: "Desarrollado por") %></span>
+        <span class="text-neutral-400"><%= t("public.layout.developed_by", default: "Desarrollado por") %></span>
         <%= link_to "https://deltaorionis.dev",
                     target: "_blank",
                     rel: "noopener",
                     class: "font-bold uppercase tracking-[0.14em] text-white transition-colors hover:text-neutral-300" do %>
-          DELTA<span class="text-blood">ORIONIS.DEV</span>
+          DELTA<span class="text-red-500">ORIONIS.DEV</span>
         <% end %>
-        <span class="text-neutral-600">&bull;</span>
-        <span class="text-neutral-500">
+        <span class="text-neutral-500" aria-hidden="true">&bull;</span>
+        <span class="text-neutral-400">
           <%= t("public.layout.agency_banner.tagline", default: "Desarrollo Web, SEO Local & Software a Medida en Costa Rica") %>
         </span>
       </div>
