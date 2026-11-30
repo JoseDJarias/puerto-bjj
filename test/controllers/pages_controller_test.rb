@@ -10,4 +10,10 @@ class PagesControllerTest < ActionDispatch::IntegrationTest
     get "/about-us"
     assert_response :success
   end
+
+  test "canonical tag strips query parameters" do
+    get "/program/kids?from=home"
+    assert_response :success
+    assert_select 'link[rel="canonical"][href="http://www.example.com/program/kids"]'
+  end
 end
