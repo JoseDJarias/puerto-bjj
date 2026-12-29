@@ -26,7 +26,8 @@
       </div>
     </dl>
     <%= link_to Academy.whatsapp_url, target: "_blank", rel: "noopener noreferrer", class: "btn-primary mt-10" do %>
-      <%= t("contact.cta") %><%= lucide_icon "arrow-up-right", class: "size-5" %>
+      <span><%= t("contact.cta") %></span>
+      <span class="btn-badge"><%= lucide_icon "arrow-up-right", class: "size-4" %></span>
     <% end %>
   </div>
 </section>

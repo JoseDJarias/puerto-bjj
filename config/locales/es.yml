@@ -25,8 +25,8 @@ es:
     title: "Puerto BJJ"
     description: "Academia de Jiu-Jitsu Brasileño, Boxeo y MMA en Puntarenas, Costa Rica. Únete a nuestra comunidad y aprende de los mejores."
     keywords: "bjj, jiu jitsu, jiu jitsu costa rica, puerto jiu jitsu, bjj costa rica, bjj kids, jiu jitsu kids, boxeo, mma, sparring, entrenamiento"
-    programs_title: "Programas"
-    programs_description: "Jiu-Jitsu Brasileño (Gi y No-Gi), Boxeo, MMA y Kids en Puntarenas para todas las edades y niveles."
+    programs_title: "Clases de Jiu-Jitsu, Boxeo y MMA en Puntarenas | Puerto BJJ"
+    programs_description: "Clases de Jiu-Jitsu Brasileño (Gi y No-Gi), BJJ Kids, Boxeo, MMA y clases privadas en El Roble, Puntarenas. Todos los niveles. Primera clase gratis."
     about_title: "Sobre nosotros"
     about_description: "Conoce la historia, la misión y los instructores de Puerto Jiu-Jitsu en El Roble, Puntarenas."
   academy:
@@ -45,6 +45,7 @@ es:
     location: "Ubicación"
     about: "Nosotros"
     contact_us: "Contáctanos"
+    free_class: "Primera clase gratis"
     open_menu: "Abrir menú"
     close_menu: "Cerrar menú"
     skip: "Saltar al contenido"
@@ -62,8 +63,8 @@ es:
     eyebrow: "El Roble, Puntarenas. Desde 2020"
     title_line: "Aquí se entrena"
     title_accent: "en serio"
-    lead: "Jiu-Jitsu, Boxeo y MMA para niños y adultos. Tu primera clase es gratis."
-    cta_primary: "Reserva tu espacio para la proxima clase"
+    lead: "Academia de Jiu-Jitsu Brasileño, Boxeo y MMA en El Roble, Puntarenas desde 2020. Clases para niños y adultos; tu primera clase es gratis."
+    cta_primary: "Reserva tu clase gratis"
     cta_secondary: "Ver programas"
     carousel_label: "Galería de entrenamientos"
     carousel_previous: "Imagen anterior"
@@ -94,7 +95,7 @@ es:
     pricing_subtitle: "Planes flexibles diseñados para tu progreso en el tatami. Elige el paquete que mejor se adapte a tu objetivo."
     pricing_note: "¿Dudas con el plan ideal para ti? Consulta por nuestra clase de prueba gratis o planes personalizados."
     pricing_cta: "Consultar por WhatsApp"
-    pricing_choose_plan: "Elegir Plan"
+    pricing_choose_plan: "Elegir plan"
     pricing_save_prefix: "Ahorra"
     pricing_location_badge: "Puntarenas, CR"
     show_more_plans: "Ver todos los paquetes (%{count})"
@@ -195,7 +196,7 @@ es:
       eyebrow: "Clases Privadas"
       title: "Instrucción Privada 1 a 1"
       subtitle: "Atención individualizada 1 a 1 para acelerar tu técnica y comprensión del combate."
-      cta: "Agendar Privada"
+      cta: "Agendar privada"
       whatsapp_message: "Hola, quisiera agendar una clase privada en Puerto BJJ."
       single:
         name: "1 Clase Privada"
@@ -215,6 +216,24 @@ es:
     location_eyebrow: "VISÍTANOS"
     location_title: "Ven a entrenar"
     map_title: "Mapa con la ubicación de Puerto Jiu-Jitsu"
+    delta_orionis:
+      eyebrow: "Delta Orionis · Costa Rica"
+      title_line: "Desarrollo Web, SEO Local y"
+      title_accent: "Software a Medida"
+      body: "Este sitio fue diseñado y desarrollado por Delta Orionis. Creamos páginas web rápidas y fáciles de usar, mejoramos tu visibilidad en Google, construimos sistemas adaptados a tu negocio y ofrecemos consultoría en software."
+      free_consultation: "Primera consultoría completamente gratis para cualquier proyecto o consultoría en software."
+      cta_primary: "Agendar consultoría gratis"
+      cta_secondary: "Visitar deltaorionis.dev"
+      whatsapp_message: "Hola, me interesa agendar la primera consultoría gratuita con Delta Orionis."
+      pillars:
+        - title: "Desarrollo Web"
+          text: "Páginas claras, rápidas en celular y listas para recibir mensajes y reservas."
+        - title: "SEO Local"
+          text: "Hacemos que más personas de tu zona te encuentren en Google sin pagar anuncios."
+        - title: "Software a Medida"
+          text: "Herramientas sencillas para ahorrar tiempo en citas, cobros y control diario."
+        - title: "Consultoría en Software"
+          text: "Te orientamos en lenguaje claro antes de invertir en un sistema o mejora."
   contact:
     address: "Dirección"
     whatsapp: "WhatsApp"
@@ -224,12 +243,15 @@ es:
     feedback: "Déjanos tu opinión"
     cta: "Escríbenos por WhatsApp"
   programs_page:
-    eyebrow: "Programas"
+    eyebrow: "El Roble, Puntarenas"
     title: "Todas las disciplinas"
-    lead: "Un solo equipo, cinco formas de entrenar. Todos los niveles son bienvenidos."
-    view: "Ver programa"
+    lead: "Programas de Jiu-Jitsu Brasileño (Gi y No-Gi), BJJ Kids, Boxeo, MMA y clases privadas en El Roble, Puntarenas. Todos los niveles son bienvenidos."
+    view: "Ver %{program}"
+    about: "Sobre esta clase"
     schedule: "Horarios"
     benefits: "Lo que ganas"
+    faqs: "Preguntas frecuentes"
+    other_programs: "Otras disciplinas"
     instructors: "Instructores"
     back: "Todos los programas"
     back_home: "Volver al inicio"
@@ -237,7 +259,7 @@ es:
   about:
     eyebrow: "Nosotros"
     title: "Sobre nosotros"
-    lead: "Conoce PuertoBJJ y nuestra misión."
+    lead: "Academia de Jiu-Jitsu Brasileño, Boxeo y MMA en El Roble, Puntarenas desde 2020. Conoce nuestra historia, misión y el equipo en el tatami."
     history_title: "Nuestra historia"
     history_text: "Alrededor del año 2020, un grupo de apasionados por el Jiu-Jitsu Brasileño soñaba con crear un espacio donde este arte marcial pudiera darse a conocer y florecer en Puntarenas. Así fundaron la academia, que hoy es un centro de excelencia para el aprendizaje y desarrollo de las artes marciales."
     mission_title: "Misión"
@@ -253,13 +275,24 @@ es:
     team_title: "Instructores"
     team_text: "Un equipo de instructores calificados, apasionados y comprometidos con la enseñanza y el desarrollo de cada estudiante."
     cta_title: "¿Listo para construir una mejor versión de ti?"
+    cta_title_prefix: "¿Listo para construir una"
+    cta_title_accent: "mejor versión"
+    cta_title_suffix: "de ti?"
     cta_text: "Únete a nuestra comunidad y descubre el poder transformador del Jiu-Jitsu."
-    cta: "ASEGURA TU LUGAR"
+    cta: "Asegura tu lugar"
   programs:
     kids:
-      title: "Kids"
-      summary: "Programa para niños de 5 a 13 años."
-      subtitle: "Disciplina, respeto y diversión en el tatami."
+      title: "Jiu-Jitsu Kids"
+      heading: "Jiu-Jitsu Kids"
+      eyebrow: "Jiu-Jitsu infantil (5 a 13 años) · El Roble, Puntarenas"
+      seo_title: "Jiu-Jitsu para Niños en Puntarenas (BJJ Kids) | Puerto BJJ"
+      seo_description: "Clases de Jiu-Jitsu Brasileño para niños de 5 a 13 años en El Roble, Puntarenas. Disciplina, defensa personal y confianza. Primera clase gratis."
+      image_alt: "Clase de Jiu-Jitsu Brasileño para niños en Puerto BJJ, El Roble, Puntarenas"
+      whatsapp_message: "Hola, me interesa información sobre las clases de Jiu-Jitsu Kids en Puntarenas."
+      summary: "Clases de BJJ para niños de 5 a 13 años."
+      card_description: "Para niños y niñas de 5 a 13 años. Defensa personal sin golpes, coordinación, disciplina y respeto en un ambiente divertido y supervisado."
+      subtitle: "Clases de Jiu-Jitsu Brasileño para niños de 5 a 13 años en El Roble, Puntarenas. Disciplina, respeto, defensa personal y diversión en el tatami."
+      about: "Nuestro programa de Jiu-Jitsu infantil (BJJ Kids) está diseñado para que niños y niñas de 5 a 13 años en Puntarenas aprendan defensa personal real sin golpes, mientras desarrollan confianza, coordinación y hábitos de respeto. Cada clase en El Roble combina calentamiento lúdico, técnica adaptada por edad y juegos de control en un ambiente supervisado y seguro."
       schedule:
         - { days: "Lunes", time: "5:00 PM" }
         - { days: "Sábado", time: "9:30 AM" }
@@ -268,6 +301,13 @@ es:
         - { title: "Condición física", text: "Mejoran su coordinación, fuerza y agilidad en un ambiente divertido y seguro." }
         - { title: "Salud mental", text: "El Jiu-Jitsu reduce el estrés y la ansiedad, y mejora el enfoque." }
         - { title: "Habilidades sociales", text: "Hacen nuevos amigos y aprenden a trabajar en equipo." }
+      faqs:
+        - question: "¿Desde qué edad pueden entrar a Jiu-Jitsu Kids?"
+          answer: "El programa recibe niños y niñas de 5 a 13 años, sin importar si nunca han practicado artes marciales. Ajustamos la intensidad y las dinámicas según la edad de cada alumno."
+        - question: "¿Necesitan kimono (Gi) para la primera clase?"
+          answer: "No. Para la clase de prueba en Puerto BJJ pueden entrenar con ropa deportiva cómoda (camiseta y short o licra sin bolsillos ni cremalleras)."
+        - question: "¿Dónde son las clases de BJJ Kids en Puntarenas?"
+          answer: "Entrenamos en El Roble de Puntarenas, entrando por Fiestas del Mar, 200 metros oeste pasando por Tri Frío y 25 metros sur. La primera clase es gratis."
       instructors:
         - name: "Kevin Matarrita Lara"
           role: "Instructor principal"
@@ -277,19 +317,44 @@ es:
           bio: "Más de 5 años de trayectoria en Jiu-Jitsu. Enfocado en el acompañamiento técnico y la corrección de detalles para asegurar que cada alumno progrese de forma sólida y constante."
     jiu_jitsu:
       title: "Jiu-Jitsu Gi"
+      heading: "Jiu-Jitsu Gi"
+      eyebrow: "Jiu-Jitsu Brasileño con kimono · El Roble, Puntarenas"
+      seo_title: "Jiu-Jitsu Brasileño (Gi) en Puntarenas | Puerto BJJ"
+      seo_description: "Entrena Jiu-Jitsu Brasileño con kimono (Gi) en El Roble, Puntarenas. Clases de defensa personal, técnica y sparring para todos los niveles. Prueba gratis."
+      image_alt: "Entrenamiento de Jiu-Jitsu Brasileño con kimono en Puerto BJJ, El Roble, Puntarenas"
+      whatsapp_message: "Hola, quiero información sobre las clases de Jiu-Jitsu Gi en Puerto BJJ."
       summary: "Con kimono: técnica, estrategia y control."
-      subtitle: "El arte suave: técnica, estrategia y control."
+      card_description: "Jiu-Jitsu Brasileño con kimono para principiantes y avanzados. Aprende palancas, control posicional, estrategia y defensa personal real."
+      subtitle: "El arte suave con kimono en El Roble, Puntarenas: técnica, palancas, estrategia y control para principiantes y avanzados."
+      about: "En nuestras clases de Jiu-Jitsu Brasileño con kimono (Gi) aprenderás cómo usar la técnica y el apalancamiento para defenderte y controlar a un oponente más grande. Cada sesión en Puerto BJJ incluye técnica estructurada, drills de repetición y sparring progresivo adaptado a tu nivel en nuestra academia en El Roble, Puntarenas."
       schedule:
         - { days: "Lunes", time: "6:30 PM" }
         - { days: "Miércoles", time: "12:00 PM y 6:30 PM" }
         - { days: "Viernes", time: "6:30 PM" }
       benefits:
-        - { title: "Estrategia", text: "Aprende a resolver problemas bajo presión." }
-        - { title: "Comunidad", text: "Entrena en un ambiente de respeto y camaradería." }
+        - { title: "Estrategia bajo presión", text: "Aprende a mantener la calma y resolver problemas reales en el tatami." }
+        - { title: "Defensa personal efectiva", text: "Domina escapes, control posicional y sumisiones sin depender de la fuerza bruta." }
+        - { title: "Condición física completa", text: "Desarrolla movilidad, fuerza funcional y resistencia cardiovascular." }
+        - { title: "Comunidad y respeto", text: "Entrena en un equipo unido de Puntarenas con ambiente de respeto y camaradería." }
+      faqs:
+        - question: "¿Necesito kimono propio para mi primera clase?"
+          answer: "No es obligatorio para probar. Puedes venir con ropa deportiva cómoda para tu primera clase gratis y te orientamos si decides continuar."
+        - question: "¿Puedo empezar sin experiencia ni condición física?"
+          answer: "Sí. La mayoría de nuestros alumnos empezaron desde cero. El entrenamiento es progresivo y construyes condición física conforme avanzas."
+        - question: "¿Cuánto duran las clases de Jiu-Jitsu Gi?"
+          answer: "Cada clase dura entre 60 y 90 minutos. Recomendamos llegar 15 minutos antes para calentar y prepararte con calma."
     no_gi:
       title: "Jiu-Jitsu No-Gi"
+      heading: "Jiu-Jitsu No-Gi"
+      eyebrow: "Jiu-Jitsu Brasileño sin kimono y grappling · El Roble, Puntarenas"
+      seo_title: "Jiu-Jitsu No-Gi y Grappling en Puntarenas | Puerto BJJ"
+      seo_description: "Clases de Jiu-Jitsu Brasileño No-Gi y submission grappling en El Roble, Puntarenas. Defensa personal, derribos, ritmo dinámico y control. Prueba gratis."
+      image_alt: "Clase de Jiu-Jitsu No-Gi y grappling sin kimono en Puerto BJJ, Puntarenas"
+      whatsapp_message: "Hola, quiero información sobre las clases de Jiu-Jitsu No-Gi en Puerto BJJ."
       summary: "Sin kimono: rápido, dinámico y funcional."
-      subtitle: "Dinámico, rápido y muy funcional."
+      card_description: "Jiu-Jitsu Brasileño sin kimono y submission grappling. Entrenamiento dinámico de derribos, defensa personal y control corporal."
+      subtitle: "Clases de Jiu-Jitsu Brasileño sin kimono (No-Gi) y submission grappling en El Roble, Puntarenas: defensa personal, derribos, transiciones rápidas y control corporal."
+      about: "El Jiu-Jitsu No-Gi combina la técnica del Jiu-Jitsu Brasileño y el submission grappling sin kimono, enfocándose en agarres anatómicos, derribos, defensa personal y transiciones rápidas de pie y en el suelo. Es ideal tanto para quienes entrenan desde cero como para complementar MMA o competir en El Roble, Puntarenas."
       schedule:
         - { days: "Lunes", time: "12:00 PM" }
         - { days: "Martes", time: "12:00 PM y 6:00 PM" }
@@ -297,11 +362,29 @@ es:
         - { days: "Viernes", time: "12:00 PM" }
         - { days: "Sábado", time: "12:00 PM (Open Mat)" }
       benefits:
-        - { title: "Movimiento y control", text: "Desarrolla control corporal y timing sin agarres del kimono." }
+        - { title: "Movimiento y control", text: "Desarrolla control corporal, equilibrio y timing sin depender de agarres del kimono." }
+        - { title: "Ritmo y agilidad", text: "Mejora tu velocidad de reacción y capacidad cardiovascular con transiciones fluidas." }
+        - { title: "Transferencia directa a MMA", text: "Técnicas de lucha, derribos y sumisiones aplicables a artes marciales mixtas." }
+        - { title: "Open Mat los sábados", text: "Espacio abierto para pulir detalles técnicos y compartir rondas con el equipo." }
+      faqs:
+        - question: "¿Qué ropa debo llevar a una clase de No-Gi?"
+          answer: "Una camiseta deportiva ajustada o rashguard y short sin bolsillos, botones ni cremalleras para entrenar con seguridad."
+        - question: "¿Cuál es la diferencia entre Jiu-Jitsu Gi y No-Gi?"
+          answer: "En Gi se entrena con kimono y se aprovechan los agarres de la tela, mientras que en No-Gi no hay kimono y el ritmo suele ser más rápido y dinámico."
+        - question: "¿Qué es el Open Mat de los sábados?"
+          answer: "Es una sesión libre a las 12:00 PM donde puedes practicar las técnicas de la semana y hacer rondas supervisadas a tu propio ritmo."
     boxing:
       title: "Boxeo"
+      heading: "Clases de Boxeo"
+      eyebrow: "Boxeo técnico, cardio y sparring · El Roble, Puntarenas"
+      seo_title: "Clases de Boxeo en El Roble, Puntarenas | Puerto BJJ"
+      seo_description: "Clases de boxeo en El Roble, Puntarenas para principiantes y avanzados. Mejora tu técnica de golpeo, cardio, reflejos y defensa personal. Prueba gratis."
+      image_alt: "Clases de boxeo en Puerto BJJ en El Roble, Puntarenas"
+      whatsapp_message: "Hola, me interesa información sobre las clases de Boxeo en Puerto BJJ."
       summary: "Potencia, técnica y condición física."
-      subtitle: "Potencia, técnica y condición física en cada golpe."
+      card_description: "Boxeo técnico y acondicionamiento físico para todos los niveles. Mejora tu guardia, potencia, juego de pies y resistencia con sparring opcional."
+      subtitle: "Entrenamiento de boxeo en Puntarenas para mejorar técnica de golpeo, coordinación, cardio y defensa personal."
+      about: "Nuestras clases de boxeo en El Roble, Puntarenas combinan trabajo técnico de desplazamientos, guardia, combinaciones y acondicionamiento físico de alta intensidad. Ya sea que busques ponerte en forma, liberar estrés o complementar tu entrenamiento de MMA, cada sesión está guiada para progresar de forma segura."
       schedule:
         - { days: "Lunes", time: "9:00 AM" }
         - { days: "Martes", time: "11:00 AM" }
@@ -309,29 +392,71 @@ es:
         - { days: "Viernes", time: "9:00 AM" }
         - { days: "Sábado", time: "11:00 AM (Sparring)" }
       benefits:
-        - { title: "Velocidad y potencia", text: "Mejora reflejos, coordinación y explosividad." }
-        - { title: "Cardio y resistencia", text: "Incrementa tu capacidad aeróbica y anaeróbica." }
-        - { title: "Autodefensa", text: "Técnicas efectivas de defensa personal y control de distancia." }
+        - { title: "Velocidad y potencia", text: "Mejora reflejos, coordinación, juego de pies y explosividad en cada golpe." }
+        - { title: "Cardio y resistencia", text: "Incrementa tu capacidad aeróbica y anaeróbica con rutinas reales de boxeo." }
+        - { title: "Autodefensa", text: "Aprende manejo de distancia, desplazamientos y defensa efectiva." }
+        - { title: "Enfoque y liberación de estrés", text: "Entrenamientos exigentes que despejan la mente y construyen constancia." }
+      faqs:
+        - question: "¿El sparring de los sábados es obligatorio?"
+          answer: "No. El sparring es totalmente opcional y progresivo; puedes entrenar boxeo técnico y acondicionamiento físico sin subir a contacto fuerte."
+        - question: "¿Qué equipo necesito para empezar boxeo?"
+          answer: "Para entrenar de forma continua recomendamos vendas y guantes propios. Para tu clase de prueba te orientamos sobre el equipo básico según tu talla."
+        - question: "¿Las clases de boxeo sirven para principiantes?"
+          answer: "Sí. Enseñamos desde la postura básica, la guardia y los golpes fundamentales antes de avanzar a combinaciones más complejas."
     mma:
       title: "MMA"
+      heading: "MMA"
+      eyebrow: "Artes Marciales Mixtas · El Roble, Puntarenas"
+      seo_title: "MMA (Artes Marciales Mixtas) en Puntarenas | Puerto BJJ"
+      seo_description: "Entrena MMA (Artes Marciales Mixtas) en El Roble, Puntarenas. Integra boxeo, defensa de derribos y Jiu-Jitsu en un solo sistema. Primera clase gratis."
+      image_alt: "Entrenamiento de MMA y artes marciales mixtas en Puerto BJJ, Puntarenas"
+      whatsapp_message: "Hola, quiero información sobre las clases de MMA en Puerto BJJ."
       summary: "Grappling y striking en un solo sistema."
-      subtitle: "Combina grappling y striking en un sistema integral."
+      card_description: "Artes Marciales Mixtas integrando boxeo, lucha, defensa de derribos y Jiu-Jitsu en un sistema progresivo y seguro."
+      subtitle: "Artes marciales mixtas en El Roble, Puntarenas: conecta striking, lucha, defensa de derribos y Jiu-Jitsu en un sistema integral."
+      about: "El programa de MMA en Puerto BJJ integra lo mejor del golpeo (striking) y el combate en el suelo (grappling) en sesiones dinámicas y bien estructuradas. Aprenderás a conectar distancia de pie, clinch, derribos y control en el tatami bajo supervisión constante en Puntarenas."
       schedule:
         - { days: "Martes", time: "5:00 PM" }
         - { days: "Miércoles", time: "5:00 PM" }
         - { days: "Viernes", time: "5:00 PM" }
       benefits:
-        - { title: "Versatilidad", text: "Domina las transiciones entre golpeo y grappling." }
+        - { title: "Versatilidad", text: "Domina las transiciones entre golpeo, clinch, derribos y Jiu-Jitsu en el suelo." }
+        - { title: "Defensa de derribos", text: "Aprende a mantener el combate donde te sientes más cómodo y seguro." }
+        - { title: "Acondicionamiento atlético", text: "Desarrolla potencia, aguante muscular y resistencia real para todo el cuerpo." }
+        - { title: "Entrenamiento controlado", text: "Progresión técnica cuidando tu seguridad y la de tus compañeros." }
+      faqs:
+        - question: "¿Necesito experiencia previa en boxeo o Jiu-Jitsu para MMA?"
+          answer: "No. Puedes iniciar desde cero en nuestras clases de MMA; enseñamos los fundamentos de cada distancia de forma gradual."
+        - question: "¿Es seguro entrenar MMA de forma recreativa?"
+          answer: "Sí. Priorizamos la técnica y el control entre compañeros para que puedas disfrutar y mejorar sin lesiones innecesarias."
+        - question: "¿Qué equipo básico se recomienda para MMA?"
+          answer: "Ropa deportiva cómoda para la primera clase. Conforme avanzas, lo ideal es contar con guantes de MMA, espinilleras y protector bucal."
     private_class:
       title: "Clases Privadas"
-      summary: "Instrucción personalizada 1 a 1 o en grupos reducidos, adaptada a tus objetivos."
-      subtitle: "Atención enfocada y ritmo personalizado para acelerar tu desarrollo técnico."
+      heading: "Clases Privadas"
+      eyebrow: "Entrenamiento 1 a 1 de BJJ, Boxeo y MMA · Puntarenas"
+      seo_title: "Clases Privadas de BJJ y Boxeo en Puntarenas | Puerto BJJ"
+      seo_description: "Clases privadas 1 a 1 de Jiu-Jitsu, Boxeo y MMA en El Roble, Puntarenas. Horario flexible, atención personalizada y paquetes desde ₡20,000."
+      image_alt: "Clase privada 1 a 1 de Jiu-Jitsu en Puerto BJJ, El Roble, Puntarenas"
+      whatsapp_message: "Hola, quisiera agendar una clase privada en Puerto BJJ Puntarenas."
+      summary: "Instrucción personalizada 1 a 1 o en grupos reducidos."
+      card_description: "Sesiones 1 a 1 o en grupos reducidos de Jiu-Jitsu, Boxeo o MMA. Horario flexible y corrección técnica directa para tus objetivos."
+      subtitle: "Sesiones personalizadas 1 a 1 en El Roble, Puntarenas para acelerar tu técnica en Jiu-Jitsu, Boxeo, MMA o defensa personal."
+      about: "Las clases privadas en Puerto BJJ están pensadas para quienes buscan avanzar más rápido, preparar un torneo o entrenar en un horario flexible con atención individual. Trabajamos exactamente sobre tus objetivos, corrigiendo detalles técnicos en tiempo real en nuestra academia en Puntarenas."
       schedule:
         - { days: "Lunes a Sábado", time: "Horario a coordinar" }
       benefits:
-        - { title: "Atención personalizada", text: "Corrección técnica inmediata y enfoque en tus puntos débiles." }
+        - { title: "Atención personalizada", text: "Corrección técnica inmediata y enfoque directo en los detalles que más necesitas." }
         - { title: "Ritmo adaptado", text: "Progresión ajustada a tu nivel, condición física y metas específicas." }
-        - { title: "Flexibilidad de agenda", text: "Sesiones programadas según tu disponibilidad de tiempo." }
+        - { title: "Flexibilidad de agenda", text: "Sesiones programadas de lunes a sábado según tu disponibilidad de tiempo." }
+        - { title: "Ahorro en paquetes", text: "Elige entre clase individual o paquetes de 8 y 10 sesiones con tarifa preferencial." }
+      faqs:
+        - question: "¿Cuánto cuestan las clases privadas en Puerto BJJ?"
+          answer: "Una clase privada individual (1 persona) cuesta ₡20,000. También ofrecemos paquete de 8 clases por ₡70,000 y paquete de 10 clases por ₡80,000."
+        - question: "¿Qué disciplinas puedo entrenar en las sesiones privadas?"
+          answer: "Puedes elegir Jiu-Jitsu Brasileño (Gi o No-Gi), Boxeo, MMA, acondicionamiento físico o defensa personal según tus metas."
+        - question: "¿Se puede entrenar en pareja o grupo reducido?"
+          answer: "Sí. Escríbenos por WhatsApp para coordinar el horario, la disciplina y la tarifa si deseas entrenar acompañado."
   public:
     layout:
       developed_by: "Desarrollado por"

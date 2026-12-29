@@ -11,7 +11,7 @@
     <%# Botón/control de cierre cuando está abierto en mobile %>
     <div class="mb-4 lg:hidden hidden" data-section-toggle-target="closeButtonWrapper">
       <button type="button"
-              class="btn-ghost w-full inline-flex items-center justify-center gap-2 py-3 px-5 text-xs"
+              class="btn-card-secondary w-full"
               data-action="section-toggle#toggle">
         <span data-section-toggle-target="buttonText"><%= t("home.section_collapse.schedule_close") %></span>
         <%= lucide_icon "chevron-up", class: "size-4" %>
@@ -44,9 +44,9 @@
 
       <%# Botón primario integrado dentro de la misma tarjeta %>
       <div class="mt-4 pt-4 border-t border-bone/10">
-        <div class="btn-primary w-full text-center text-xs py-3 pointer-events-none">
+        <div class="btn-card-primary pointer-events-none">
           <span><%= t("home.section_collapse.schedule_open") %></span>
-          <%= lucide_icon "chevron-down", class: "size-4" %>
+          <span class="btn-badge-sm"><%= lucide_icon "chevron-down", class: "size-4" %></span>
         </div>
       </div>
     </button>

@@ -6,12 +6,14 @@ export default class extends Controller {
   static targets = ["track", "slide", "dot", "counter"]
   static values = {
     index: { type: Number, default: 0 },
-    interval: { type: Number, default: 6000 },
+    interval: { type: Number, default: 4500 },
     autoplay: { type: Boolean, default: true }
   }
 
   connect() {
     this.reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches
+    this.canHover = window.matchMedia("(hover: hover) and (pointer: fine)").matches
+    this.hovered = false
     this.render()
     this.start()
   }
@@ -22,17 +24,32 @@ export default class extends Controller {
 
   next() {
     this.indexValue = (this.indexValue + 1) % this.slideTargets.length
+    this.restart()
   }
 
   previous() {
     this.indexValue = (this.indexValue - 1 + this.slideTargets.length) % this.slideTargets.length
+    this.restart()
   }
 
   go({ params: { index } }) {
     this.indexValue = index
+    this.restart()
+  }
+
+  pauseOnHover() {
+    if (!this.canHover) return
+    this.hovered = true
+    this.stop()
+  }
+
+  pauseOnFocus(event) {
+    if (!event.target.matches(":focus-visible")) return
+    this.stop()
   }
 
   start() {
+    this.hovered = false
     if (!this.autoplayValue || this.reducedMotion || this.timer) return
     this.timer = setInterval(() => this.next(), this.intervalValue)
   }
@@ -40,6 +57,12 @@ export default class extends Controller {
   stop() {
     clearInterval(this.timer)
     this.timer = null
+  }
+
+  restart() {
+    if (this.hovered || !this.autoplayValue || this.reducedMotion) return
+    this.stop()
+    this.start()
   }
 
   touchStart(event) {

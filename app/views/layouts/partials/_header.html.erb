@@ -10,7 +10,7 @@
     </nav>
 
     <div class="flex items-center gap-3">
-      <%= link_to t("nav.contact_us"), Academy.whatsapp_url(t("academy.join_message")), target: "_blank", rel: "noopener noreferrer", class: "btn-primary hidden px-5 py-2.5 md:inline-flex" %>
+      <%= link_to t("nav.contact_us"), Academy.whatsapp_url(t("academy.join_message")), target: "_blank", rel: "noopener noreferrer", class: "btn-nav hidden md:inline-flex" %>
       <button type="button" class="p-2 md:hidden" aria-controls="mobile-menu" aria-expanded="false" aria-label="<%= t("nav.open_menu") %>" data-menu-target="button" data-action="menu#toggle">
         <span data-menu-target="openIcon"><%= lucide_icon "menu", class: "size-6" %></span>
         <span data-menu-target="closeIcon" hidden><%= lucide_icon "x", class: "size-6" %></span>
@@ -21,7 +21,14 @@
   <nav id="mobile-menu" class="overscroll-none border-t border-bone/10 bg-ink md:hidden" aria-label="<%= t("nav.label") %>" data-menu-target="panel" hidden>
     <div class="mx-auto flex w-full max-w-7xl flex-col px-3.5 py-4 sm:px-6">
       <%= render "layouts/partials/nav_links", link_class: "display border-b border-bone/10 py-4 text-3xl" %>
-      <%= link_to t("nav.free_class"), Academy.whatsapp_url(t("academy.join_message")), target: "_blank", rel: "noopener noreferrer", class: "btn-primary mt-6" %>
+      <%= link_to Academy.whatsapp_url(t("academy.join_message")), target: "_blank", rel: "noopener noreferrer", class: "btn-primary mt-6 w-full justify-between" do %>
+        <span><%= t("nav.free_class") %></span>
+        <span class="btn-badge"><%= lucide_icon "arrow-up-right", class: "size-4" %></span>
+      <% end %>
     </div>
   </nav>
+
+  <div class="pointer-events-none absolute inset-x-0 bottom-0 h-0.5 overflow-hidden" aria-hidden="true">
+    <div class="pb-scroll-meter h-full w-full bg-blood"></div>
+  </div>
 </header>

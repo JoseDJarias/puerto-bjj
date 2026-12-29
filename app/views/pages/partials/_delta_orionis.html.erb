@@ -1,0 +1,51 @@
+<section id="delta-orionis"
+         class="pb-reveal border-t border-bone/15 pt-10 md:border md:bg-bone/[0.02] md:p-8 lg:p-12"
+         aria-labelledby="delta-orionis-title"
+         data-controller="reveal">
+  <div class="grid gap-10 lg:grid-cols-12 lg:items-center lg:gap-12">
+    <div class="lg:col-span-7">
+      <h2 id="delta-orionis-title" class="display text-4xl sm:text-5xl lg:text-6xl">
+        <%= t("home.delta_orionis.title_line") %>
+        <span class="text-blood"><%= t("home.delta_orionis.title_accent") %></span>
+      </h2>
+      <p class="mt-4 max-w-xl text-base text-bone/75 sm:text-lg">
+        <%= t("home.delta_orionis.body") %>
+      </p>
+
+      <div class="mt-6 border-l-2 border-blood bg-bone/[0.03] px-5 py-4">
+        <p class="text-sm font-semibold text-bone">
+          <%= t("home.delta_orionis.free_consultation") %>
+        </p>
+      </div>
+
+      <div class="mt-8 flex flex-col gap-3 sm:flex-row sm:items-center">
+        <%= link_to "https://wa.me/50683037403?text=#{ERB::Util.url_encode(t("home.delta_orionis.whatsapp_message"))}",
+                    target: "_blank",
+                    rel: "noopener noreferrer",
+                    class: "btn-primary" do %>
+          <span><%= t("home.delta_orionis.cta_primary") %></span>
+          <span class="btn-badge"><%= lucide_icon "arrow-up-right", class: "size-4" %></span>
+        <% end %>
+        <%= link_to "https://deltaorionis.dev",
+                    target: "_blank",
+                    rel: "noopener noreferrer",
+                    class: "btn-ghost" do %>
+          <span><%= t("home.delta_orionis.cta_secondary") %></span>
+          <%= lucide_icon "arrow-right", class: "size-4 pb-btn-arrow-x" %>
+        <% end %>
+      </div>
+    </div>
+
+    <ol class="border-t border-bone/15 lg:col-span-5">
+      <% t("home.delta_orionis.pillars").each_with_index do |pillar, index| %>
+        <li class="group grid grid-cols-[2.5rem_1fr] items-baseline gap-4 border-b border-bone/15 py-4 transition-colors hover:bg-bone/[0.03]">
+          <span class="display text-xl text-blood"><%= format("%02d", index + 1) %></span>
+          <div>
+            <h3 class="text-base font-semibold text-bone transition-colors group-hover:text-blood"><%= pillar[:title] %></h3>
+            <p class="mt-1 text-sm text-bone/70"><%= pillar[:text] %></p>
+          </div>
+        </li>
+      <% end %>
+    </ol>
+  </div>
+</section>
