@@ -1,33 +1,42 @@
-<section id="contacto" class="grid gap-10 lg:grid-cols-2" aria-labelledby="contact-title">
-  <div class="relative group aspect-[4/3] w-full overflow-hidden border border-bone/15 lg:aspect-auto lg:min-h-[32rem]">
-    <iframe class="size-full grayscale contrast-125" src="<%= Academy.maps_embed_url %>" title="<%= t("home.map_title") %>" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
-    <%# Overlay pointer events pass-through to allow scrolling the page without map zooming catching it %>
-    <div class="pointer-events-none absolute inset-0 z-10 bg-transparent group-hover:hidden"></div>
-  </div>
+<section id="contacto" class="<%= editorial_band_classes(surface: :obsidian, height: :monumental) %>" aria-labelledby="contact-title">
+  <div class="pb-reveal <%= editorial_container_classes(:home, "grid grid-cols-1 items-center gap-y-10 md:grid-cols-12 md:gap-x-0") %>" data-controller="reveal">
+    <div class="md:col-span-6 md:pr-12">
+      <div class="group relative aspect-[16/10] w-full overflow-hidden border border-white/[0.12] bg-card-dark md:aspect-auto md:min-h-[440px]">
+        <iframe class="size-full grayscale contrast-125" src="<%= Academy.maps_embed_url %>" title="<%= t("home.map_title") %>" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
+        <div class="pointer-events-none absolute inset-0 z-10 bg-transparent group-hover:hidden"></div>
+      </div>
+    </div>
 
-  <div>
-    <%= render "pages/partials/section_heading", id: "contact-title", eyebrow: t("home.location_eyebrow"), title: t("home.location_title") %>
-    <dl class="space-y-6">
-      <div>
-        <dt class="eyebrow"><%= t("contact.address") %></dt>
-        <dd class="mt-2 text-lg"><%= link_to t("academy.address"), Academy.maps_url, target: "_blank", rel: "noopener noreferrer", class: "underline decoration-blood decoration-2 underline-offset-4 hover:text-blood" %></dd>
-      </div>
-      <div>
-        <dt class="eyebrow"><%= t("contact.whatsapp") %></dt>
-        <dd class="mt-2 text-lg"><%= link_to t("academy.phone"), Academy.whatsapp_url, target: "_blank", rel: "noopener noreferrer", class: "underline decoration-blood decoration-2 underline-offset-4 hover:text-blood" %></dd>
-      </div>
-      <div>
-        <dt class="eyebrow"><%= t("contact.email") %></dt>
-        <dd class="mt-2 text-lg"><%= mail_to Academy::EMAIL, nil, class: "underline decoration-blood decoration-2 underline-offset-4 hover:text-blood" %></dd>
-      </div>
-      <div>
-        <dt class="eyebrow"><%= t("contact.hours") %></dt>
-        <dd class="mt-2 text-lg"><%= t("academy.hours_week") %><br><%= t("academy.hours_saturday") %></dd>
-      </div>
-    </dl>
-    <%= link_to Academy.whatsapp_url, target: "_blank", rel: "noopener noreferrer", class: "btn-primary mt-10" do %>
-      <span><%= t("contact.cta") %></span>
-      <span class="btn-badge"><%= lucide_icon "arrow-up-right", class: "size-4" %></span>
-    <% end %>
+    <div class="md:col-span-6">
+      <%= render "pages/partials/section_heading", id: "contact-title", eyebrow: t("home.location_eyebrow"), title: t("home.location_title") %>
+      <dl class="grid grid-cols-2 gap-x-6 gap-y-5 lg:gap-x-10">
+        <div>
+          <dt class="eyebrow"><%= t("contact.address") %></dt>
+          <dd class="mt-2 text-sm leading-relaxed">
+            <%= link_to t("academy.address"), Academy.maps_url, target: "_blank", rel: "noopener noreferrer", class: "underline decoration-blood decoration-2 underline-offset-4 transition-colors hover:text-blood" %>
+          </dd>
+        </div>
+        <div>
+          <dt class="eyebrow"><%= t("contact.hours") %></dt>
+          <dd class="mt-2 text-sm leading-relaxed text-bone/85"><%= t("academy.hours_week") %><br><%= t("academy.hours_saturday") %></dd>
+        </div>
+        <div>
+          <dt class="eyebrow"><%= t("contact.whatsapp") %></dt>
+          <dd class="mt-2 text-sm font-semibold tabular-nums">
+            <%= link_to t("academy.phone"), Academy.whatsapp_url, target: "_blank", rel: "noopener noreferrer", class: "underline decoration-blood decoration-2 underline-offset-4 transition-colors hover:text-blood" %>
+          </dd>
+        </div>
+        <div>
+          <dt class="eyebrow"><%= t("contact.email") %></dt>
+          <dd class="mt-2 break-all text-sm font-semibold">
+            <%= mail_to Academy::EMAIL, nil, class: "underline decoration-blood decoration-2 underline-offset-4 transition-colors hover:text-blood" %>
+          </dd>
+        </div>
+      </dl>
+      <%= link_to Academy.whatsapp_url, target: "_blank", rel: "noopener noreferrer", class: "btn-primary mt-9 min-h-11 w-full justify-between md:w-auto md:justify-center" do %>
+        <span><%= t("contact.cta") %></span>
+        <span class="btn-badge"><%= lucide_icon "arrow-up-right", class: "size-4" %></span>
+      <% end %>
+    </div>
   </div>
 </section>

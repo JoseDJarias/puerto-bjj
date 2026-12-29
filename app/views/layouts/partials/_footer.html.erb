@@ -1,44 +1,35 @@
-<footer class="border-t border-bone/10">
-  <div class="mx-auto flex w-full max-w-7xl flex-col gap-10 px-3.5 py-12 sm:px-6 lg:flex-row lg:items-end lg:justify-between lg:px-8">
-    <div class="max-w-md space-y-4">
-      <p class="display text-5xl"><%= t("academy.name") %></p>
-      <p class="text-sm text-bone/60"><%= t("footer.tagline") %></p>
-    </div>
+<footer class="w-full bg-ink">
+  <div class="<%= editorial_container_classes(:home, "pt-12 pb-8") %>">
+    <div class="flex flex-col gap-8 lg:flex-row lg:items-end lg:justify-between">
+      <div class="max-w-sm space-y-2.5">
+        <p class="display text-4xl sm:text-5xl"><%= t("academy.name") %></p>
+        <p class="text-sm text-bone/60"><%= t("footer.tagline") %></p>
+      </div>
 
-    <div class="space-y-4">
-      <p class="eyebrow"><%= t("footer.follow") %></p>
-      <ul class="flex gap-3">
-        <li><%= link_to lucide_icon("instagram", class: "size-5"), Academy::INSTAGRAM_URL, target: "_blank", rel: "noopener noreferrer", class: "flex size-11 items-center justify-center border border-bone/30 transition-colors hover:bg-blood hover:border-blood", aria: { label: t("footer.instagram") } %></li>
-        <li><%= link_to lucide_icon("facebook", class: "size-5"), Academy::FACEBOOK_URL, target: "_blank", rel: "noopener noreferrer", class: "flex size-11 items-center justify-center border border-bone/30 transition-colors hover:bg-blood hover:border-blood", aria: { label: t("footer.facebook") } %></li>
-        <li><%= link_to lucide_icon("message-circle", class: "size-5"), Academy.whatsapp_url, target: "_blank", rel: "noopener noreferrer", class: "flex size-11 items-center justify-center border border-bone/30 transition-colors hover:bg-blood hover:border-blood", aria: { label: t("footer.whatsapp") } %></li>
-        <li><%= link_to lucide_icon("map-pin", class: "size-5"), Academy.maps_url, target: "_blank", rel: "noopener noreferrer", class: "flex size-11 items-center justify-center border border-bone/30 transition-colors hover:bg-blood hover:border-blood", aria: { label: t("footer.location") } %></li>
-      </ul>
-    </div>
-  </div>
-
-  <div class="mx-auto w-full max-w-7xl px-3.5 sm:px-6 lg:px-8">
-    <div class="flex flex-col gap-4 border-t border-white/10 py-6 text-[10px] font-semibold uppercase tracking-[0.2em] text-neutral-400 sm:flex-row sm:items-center sm:justify-between">
-      <p>
-        &copy; <%= Time.zone.now.year %> <%= t("academy.name") %> &bull; <%= t("footer.rights") %>
-      </p>
-      <div class="flex flex-wrap items-center gap-4 text-neutral-300">
-        <span class="inline-flex items-center gap-2">
-          <span class="size-1.5 rounded-full bg-blood"></span>
-          <%= t("footer.badge_location", default: "El Roble, Puntarenas") %>
-        </span>
-        <span class="text-neutral-500" aria-hidden="true">&bull;</span>
-        <span class="inline-flex items-center gap-2">
-          <span class="size-1.5 rounded-full bg-blood"></span>
-          <%= t("footer.badge_trial", default: "Primera clase gratis") %>
-        </span>
+      <div class="space-y-3">
+        <p class="eyebrow"><%= t("footer.follow") %></p>
+        <ul class="flex gap-3">
+          <li><%= link_to lucide_icon("instagram", class: "size-5"), Academy::INSTAGRAM_URL, target: "_blank", rel: "noopener noreferrer", class: "flex size-11 items-center justify-center rounded-full border border-white/15 transition-colors hover:border-blood hover:bg-blood", aria: { label: t("footer.instagram") } %></li>
+          <li><%= link_to lucide_icon("facebook", class: "size-5"), Academy::FACEBOOK_URL, target: "_blank", rel: "noopener noreferrer", class: "flex size-11 items-center justify-center rounded-full border border-white/15 transition-colors hover:border-blood hover:bg-blood", aria: { label: t("footer.facebook") } %></li>
+          <li><%= link_to lucide_icon("message-circle", class: "size-5"), Academy.whatsapp_url, target: "_blank", rel: "noopener noreferrer", class: "flex size-11 items-center justify-center rounded-full border border-white/15 transition-colors hover:border-blood hover:bg-blood", aria: { label: t("footer.whatsapp") } %></li>
+          <li><%= link_to lucide_icon("map-pin", class: "size-5"), Academy.maps_url, target: "_blank", rel: "noopener noreferrer", class: "flex size-11 items-center justify-center rounded-full border border-white/15 transition-colors hover:border-blood hover:bg-blood", aria: { label: t("footer.location") } %></li>
+        </ul>
       </div>
     </div>
+
+    <div class="mt-8 flex flex-col gap-1.5 border-t border-white/[0.07] pt-6 text-xs text-bone/45 sm:flex-row sm:items-center sm:justify-between">
+      <p>&copy; <%= Time.zone.now.year %> <%= t("academy.name") %> &bull; <%= t("footer.rights") %></p>
+      <p class="text-bone/65">
+        <%= t("footer.badge_location", default: "El Roble, Puntarenas") %>
+        <span class="mx-1.5 text-bone/30" aria-hidden="true">&bull;</span>
+        <%= t("footer.badge_trial", default: "Primera clase gratis") %>
+      </p>
+    </div>
   </div>
 
-  <%# DELTAORIONIS.DEV SIGNATURE BANNER %>
-  <div class="bg-[#050505] font-sans text-neutral-400">
-    <div class="mx-auto flex w-full max-w-7xl flex-col items-center justify-between gap-4 px-3.5 py-4 text-[11px] sm:flex-row sm:px-6 lg:px-8">
-      <div class="flex flex-wrap items-center justify-center gap-2 text-center sm:justify-start sm:text-left">
+  <div class="w-full bg-[#050507] font-sans text-neutral-400">
+    <div class="<%= editorial_container_classes(:home, "flex flex-col items-start justify-between gap-3 py-5 text-[11px] sm:flex-row sm:items-center") %>">
+      <div class="flex flex-wrap items-center gap-x-2 gap-y-1">
         <span class="text-neutral-400"><%= t("public.layout.developed_by", default: "Desarrollado por") %></span>
         <%= link_to "https://deltaorionis.dev",
                     target: "_blank",
@@ -53,10 +44,10 @@
       </div>
       <div class="flex shrink-0 items-center">
         <%= link_to t("public.layout.agency_banner.cta_whatsapp", default: "Cotizar proyecto web"),
-                    "https://wa.me/50683037403?text=Hola%2C%20me%20interesa%20cotizar%20un%20servicio%20web%20para%20mi%20proyecto.",
+                    delta_orionis_whatsapp_url,
                     target: "_blank",
                     rel: "noopener",
-                    class: "rounded-full border border-white/10 bg-white/[0.03] px-4 py-1.5 text-[10px] font-bold uppercase tracking-[0.14em] text-neutral-200 transition-all hover:border-blood/50 hover:bg-blood/10 hover:text-white" %>
+                    class: "inline-flex h-8 items-center justify-center rounded-full border border-white/10 bg-white/[0.03] px-4 text-[10px] font-bold uppercase tracking-[0.14em] text-neutral-200 transition-colors hover:border-blood/50 hover:bg-blood/10 hover:text-white" %>
       </div>
     </div>
   </div>

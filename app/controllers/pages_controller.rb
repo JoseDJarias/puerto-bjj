@@ -6,6 +6,7 @@ class PagesController < ApplicationController
   end
 
   def about_us
+    @values = I18n.t("about.values")
     @instructors = Program.find(:kids).instructors
   end
 
@@ -15,5 +16,6 @@ class PagesController < ApplicationController
 
   def program
     @program = Program.find(params[:id])
+    @other_programs = Program.others(@program.key)
   end
 end

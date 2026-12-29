@@ -1,5 +1,9 @@
-<% flash.each do |type, message| %>
-  <div class="<%= type.to_s == "alert" ? "border-blood" : "border-bone" %> border-l-4 bg-bone/5 px-4 py-3 text-sm" role="<%= type.to_s == "alert" ? "alert" : "status" %>">
-    <%= message %>
+<% if flash.any? %>
+  <div class="mx-auto w-full max-w-6xl space-y-3 px-4 pt-6 sm:px-6 lg:px-8">
+    <% flash.each do |type, message| %>
+      <div class="<%= type.to_s == "alert" ? "border-blood" : "border-bone" %> border-l-4 bg-bone/5 px-4 py-3 text-sm" role="<%= type.to_s == "alert" ? "alert" : "status" %>">
+        <%= message %>
+      </div>
+    <% end %>
   </div>
 <% end %>

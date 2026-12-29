@@ -1,7 +1,7 @@
 import { Controller } from "@hotwired/stimulus"
 
 export default class extends Controller {
-  static targets = ["content", "buttonText", "buttonIcon", "teaserBadge", "closeButtonWrapper"]
+  static targets = ["item", "button", "buttonText", "chevron"]
   static values = {
     open: { type: Boolean, default: false },
     openText: String,
@@ -18,34 +18,20 @@ export default class extends Controller {
   }
 
   syncState() {
-    // On desktop (lg and above), always show content
-    const isMobile = window.innerWidth < 1024
+    this.itemTargets.forEach((item) => {
+      item.classList.toggle("hidden", !this.openValue)
+    })
 
-    if (!isMobile) {
-      this.contentTarget.classList.remove("hidden")
-      if (this.hasCloseButtonWrapperTarget) this.closeButtonWrapperTarget.classList.add("hidden")
-      if (this.hasTeaserBadgeTarget) this.teaserBadgeTarget.classList.add("hidden")
-      return
+    if (this.hasButtonTarget) {
+      this.buttonTarget.setAttribute("aria-expanded", String(this.openValue))
     }
 
-    if (this.openValue) {
-      this.contentTarget.classList.remove("hidden")
-      if (this.hasCloseButtonWrapperTarget) this.closeButtonWrapperTarget.classList.remove("hidden")
-      if (this.hasButtonTextTarget) this.buttonTextTarget.textContent = this.closeTextValue
-      if (this.hasTeaserBadgeTarget) {
-        this.teaserBadgeTarget.classList.add("hidden")
-        const btn = this.teaserBadgeTarget.querySelector("button")
-        if (btn) btn.setAttribute("aria-expanded", "true")
-      }
-    } else {
-      this.contentTarget.classList.add("hidden")
-      if (this.hasCloseButtonWrapperTarget) this.closeButtonWrapperTarget.classList.add("hidden")
-      if (this.hasButtonTextTarget) this.buttonTextTarget.textContent = this.openTextValue
-      if (this.hasTeaserBadgeTarget) {
-        this.teaserBadgeTarget.classList.remove("hidden")
-        const btn = this.teaserBadgeTarget.querySelector("button")
-        if (btn) btn.setAttribute("aria-expanded", "false")
-      }
+    if (this.hasButtonTextTarget) {
+      this.buttonTextTarget.textContent = this.openValue ? this.closeTextValue : this.openTextValue
+    }
+
+    if (this.hasChevronTarget) {
+      this.chevronTarget.classList.toggle("rotate-180", this.openValue)
     }
   }
 }

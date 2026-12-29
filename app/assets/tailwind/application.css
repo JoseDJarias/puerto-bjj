@@ -1,7 +1,13 @@
 @import "tailwindcss";
 
 @theme {
-  --color-ink: #0a0a0a;
+  --color-ink: #070709;
+  --color-graphite: #121217;
+  --color-card-dark: #09090D;
+  --color-warm-bone: #F3F1EC;
+  --color-warm-card: #EBE7DF;
+  --color-warm-ink: #0A0A0C;
+  --color-colophon: #111116;
   --color-bone: #f2f0eb;
   --color-blood: #d7261e;
   --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
@@ -48,6 +54,24 @@
     transform: scale(0.97);
   }
 
+  .btn-primary-dark {
+    @apply inline-flex h-12 min-h-11 items-center justify-between gap-3.5 rounded-full bg-warm-ink pl-6 pr-1.5 text-sm font-semibold tracking-[-0.01em] text-warm-bone whitespace-nowrap select-none sm:justify-center focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-warm-ink;
+    transition: transform 120ms var(--ease-out), background-color 160ms var(--ease-out), opacity 160ms var(--ease-out);
+  }
+
+  .btn-primary-dark:active {
+    transform: scale(0.97);
+  }
+
+  .btn-colophon-primary {
+    @apply inline-flex h-12 min-h-11 items-center justify-center gap-2 rounded-full bg-bone px-6 text-sm font-semibold tracking-[-0.01em] text-ink whitespace-nowrap select-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-bone;
+    transition: transform 120ms var(--ease-out), background-color 160ms var(--ease-out), opacity 160ms var(--ease-out);
+  }
+
+  .btn-colophon-primary:active {
+    transform: scale(0.97);
+  }
+
   .btn-ghost {
     @apply inline-flex h-12 items-center justify-center gap-2 rounded-full border-0 bg-transparent px-5 text-sm font-semibold tracking-[-0.01em] text-bone/85 whitespace-nowrap select-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-bone;
     transition: transform 120ms var(--ease-out), background-color 160ms var(--ease-out), color 160ms var(--ease-out);
@@ -82,6 +106,25 @@
 
   .btn-card-secondary:active {
     transform: scale(0.97);
+  }
+
+  .btn-card-secondary-light {
+    @apply inline-flex h-11 w-full items-center justify-center gap-2 rounded-full border border-warm-ink/20 bg-transparent px-5 text-sm font-semibold tracking-[-0.01em] text-warm-ink whitespace-nowrap select-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-warm-ink;
+    transition: transform 120ms var(--ease-out), background-color 160ms var(--ease-out), border-color 160ms var(--ease-out), color 160ms var(--ease-out);
+  }
+
+  .btn-card-secondary-light:active {
+    transform: scale(0.97);
+  }
+
+  .pb-surface-hero {
+    background-color: var(--color-ink);
+    background-image: radial-gradient(70% 65% at 72% 50%, rgba(255, 255, 255, 0.035) 0%, transparent 70%);
+  }
+
+  .pb-surface-colophon {
+    background-color: var(--color-colophon);
+    background-image: radial-gradient(75% 65% at 25% 50%, rgba(255, 255, 255, 0.035) 0%, transparent 70%);
   }
 
   .btn-badge {
@@ -277,16 +320,29 @@
 
 @media (hover: hover) and (pointer: fine) {
   .btn-primary:hover,
+  .btn-colophon-primary:hover,
   .btn-nav:hover,
   .btn-card-primary:hover {
     background-color: #ffffff;
   }
 
+  .btn-primary-dark:hover {
+    background-color: #1f1f24;
+  }
+
   .btn-primary:hover .btn-badge svg,
+  .btn-primary-dark:hover .btn-badge svg,
+  .btn-colophon-primary:hover .pb-btn-arrow,
   .btn-card-primary:hover .btn-badge-sm svg,
   .btn-card-secondary:hover .pb-btn-arrow,
+  .btn-card-secondary-light:hover .pb-btn-arrow,
   .btn-ghost:hover .pb-btn-arrow {
     transform: translate(2px, -2px);
+  }
+
+  .btn-primary:hover .btn-badge svg.pb-btn-arrow-x,
+  .btn-card-primary:hover .btn-badge-sm svg.pb-btn-arrow-x {
+    transform: translateX(2px);
   }
 
   .btn-ghost:hover .pb-btn-arrow-x,
@@ -304,14 +360,22 @@
     background-color: rgba(242, 240, 235, 0.06);
     color: var(--color-bone);
   }
+
+  .btn-card-secondary-light:hover {
+    border-color: rgba(10, 10, 12, 0.45);
+    background-color: rgba(10, 10, 12, 0.05);
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
   .btn-primary,
+  .btn-primary-dark,
+  .btn-colophon-primary,
   .btn-ghost,
   .btn-nav,
   .btn-card-primary,
   .btn-card-secondary,
+  .btn-card-secondary-light,
   .btn-badge svg,
   .btn-badge-sm svg,
   .pb-btn-arrow,

@@ -4,19 +4,9 @@
 <% end %>
 
 <%= render "pages/partials/hero", slides: carousel_slides %>
-<div class="pb-reveal" data-controller="reveal">
-  <%= render "pages/partials/quick_guide" %>
-</div>
-<div class="pb-reveal" data-controller="reveal">
-  <%= render "pages/partials/programs_index", programs: @programs %>
-</div>
-<div class="pb-reveal" data-controller="reveal">
-  <%= render "pages/partials/schedule", programs: @programs %>
-</div>
-<div class="pb-reveal" data-controller="reveal">
-  <%= render "pages/partials/pricing" %>
-</div>
-<div class="pb-reveal" data-controller="reveal">
-  <%= render "pages/partials/contact" %>
-</div>
+<%= render "pages/partials/quick_guide" %>
+<%= render "pages/partials/programs_index", programs: @programs %>
+<%= render "pages/partials/schedule", programs: @programs %>
+<%= render "pages/partials/pricing" %>
+<%= render "pages/partials/contact" %>
 <%= render "pages/partials/delta_orionis" %>

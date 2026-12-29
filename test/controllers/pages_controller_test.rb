@@ -11,22 +11,30 @@ class PagesControllerTest < ActionDispatch::IntegrationTest
     assert_select ".btn-nav"
     assert_select ".btn-primary .btn-badge"
     assert_select ".btn-card-primary .btn-badge-sm"
+    assert_select "section.pb-surface-hero"
+    assert_select "section.bg-graphite"
+    assert_select "section.bg-warm-bone"
+    assert_select "section.pb-surface-colophon"
     assert_includes response.body, "Reserva tu clase gratis"
     assert_select "#delta-orionis" do
-      assert_select "p", text: /Este sitio fue diseñado y desarrollado por Delta Orionis\./
-      assert_select "p", text: /Primera consultoría completamente gratis/
-      assert_select "h3", text: "Consultoría en Software"
+      assert_select "h2#delta-orionis-title", text: /¿Buscas un sitio así\s+para tu academia o negocio\?/
+      assert_select "p", text: /sin plantillas\./
+      assert_select "p", text: /Primera consultoría gratis\./
+      assert_select "a.btn-colophon-primary[href^='https://wa.me/50683037403']"
       assert_select 'a[href="https://deltaorionis.dev"]'
-      assert_select 'a[href^="https://wa.me/50683037403"]'
     end
     assert_not_includes response.body, "translation_missing"
+    assert_not_includes response.body, "transition-all"
     assert_not_includes response.body, "<!--"
   end
 
   test "should get about us" do
     get "/about-us"
     assert_response :success
+    assert_select "section.bg-warm-bone"
+    assert_select "section.pb-surface-colophon"
     assert_not_includes response.body, "translation_missing"
+    assert_not_includes response.body, "transition-all"
     assert_not_includes response.body, "<!--"
   end
 
@@ -43,9 +51,12 @@ class PagesControllerTest < ActionDispatch::IntegrationTest
     assert_response :success
     assert_select '[data-controller="preloader"]', count: 0
     assert_select "h1#programs-page-title", text: "Todas las disciplinas"
+    assert_select "section.bg-warm-bone"
+    assert_select "section.pb-surface-colophon"
     assert_select "title", text: I18n.t("meta.programs_title")
     assert_select %(meta[name="description"][content="#{I18n.t("meta.programs_description")}"])
     assert_not_includes response.body, "translation_missing"
+    assert_not_includes response.body, "transition-all"
 
     json_ld = css_select('script[type="application/ld+json"]').first&.text
     assert_not_nil json_ld
@@ -63,7 +74,10 @@ class PagesControllerTest < ActionDispatch::IntegrationTest
       assert_select "title", text: program.seo_title
       assert_select %(meta[name="description"][content="#{program.seo_description}"])
       assert_select "h1#program-title", text: program.heading
+      assert_select "section.bg-warm-bone"
+      assert_select "section.pb-surface-colophon"
       assert_not_includes response.body, "translation_missing"
+      assert_not_includes response.body, "transition-all"
       assert_not_includes response.body, "<!--"
 
       json_ld = css_select('script[type="application/ld+json"]').first&.text
@@ -74,5 +88,12 @@ class PagesControllerTest < ActionDispatch::IntegrationTest
       assert_includes types, "BreadcrumbList"
       assert_includes types, "FAQPage"
     end
+  end
+
+  test "feedback page renders inside full-bleed main with max-w-5xl container" do
+    get "/feedback"
+    assert_response :success
+    assert_select "main#main.w-full.flex-1"
+    assert_select "section.max-w-5xl"
   end
 end

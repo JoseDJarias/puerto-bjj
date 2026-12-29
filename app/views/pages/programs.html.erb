@@ -4,25 +4,62 @@
   <%= tag.script programs_structured_data(@programs), type: "application/ld+json" %>
 <% end %>
 
-<section aria-labelledby="programs-page-title" class="mb-0">
-  <h1 id="programs-page-title" class="display text-6xl sm:text-8xl lg:text-9xl"><%= t("programs_page.title") %></h1>
-  <p class="mt-6 max-w-2xl text-lg text-bone/75"><%= t("programs_page.lead") %></p>
+<section class="<%= editorial_band_classes(surface: :hero, height: :reading, extra: "py-16 sm:py-20") %>" aria-labelledby="programs-page-title">
+  <div class="<%= editorial_container_classes(:detail) %>">
+    <h1 id="programs-page-title" class="display text-6xl text-bone sm:text-8xl lg:text-[7.5rem]"><%= t("programs_page.title") %></h1>
+    <p class="mt-6 max-w-2xl text-base leading-relaxed text-bone/75 sm:text-lg"><%= t("programs_page.lead") %></p>
+  </div>
 </section>
 
-<section class="space-y-px bg-bone/15" aria-label="<%= t("programs_page.title") %>">
-  <% @programs.each_with_index do |program, index| %>
-    <article class="grid gap-6 bg-ink py-8 lg:grid-cols-2 lg:gap-12">
-      <div class="aspect-[4/3] overflow-hidden <%= "lg:order-2" if index.odd? %>">
-        <%= image_tag program.image, alt: program.image_alt, class: "size-full object-cover grayscale contrast-125 transition duration-500 hover:grayscale-0", loading: "lazy" %>
-      </div>
-      <div class="flex flex-col justify-center">
-        <h2 class="display text-5xl sm:text-6xl"><%= program.title %></h2>
-        <p class="mt-4 max-w-md text-bone/75"><%= program.card_description %></p>
-        <%= link_to program_path(program), class: "btn-card-secondary mt-8 w-fit" do %>
-          <span><%= t("programs_page.view", program: program.title) %></span>
-          <%= lucide_icon "arrow-up-right", class: "size-4 pb-btn-arrow" %>
-        <% end %>
-      </div>
-    </article>
-  <% end %>
+<% @programs.each_with_index do |program, index| %>
+  <% style = program_showcase_style(program, index) %>
+  <section class="<%= style[:band_classes] %>">
+    <div class="<%= editorial_container_classes(:detail) %>">
+      <article class="grid grid-cols-1 items-center gap-8 lg:grid-cols-12 lg:gap-12">
+        <div class="<%= style[:text_column_class] %>">
+          <h2 class="display text-4xl sm:text-5xl lg:text-6xl <%= style[:title_class] %>"><%= program.title %></h2>
+          <p class="mt-4 max-w-md text-base leading-relaxed <%= style[:body_class] %>"><%= program.card_description %></p>
+          <% if style[:light] %>
+            <%= link_to program_path(program), class: "btn-primary-dark mt-8 min-h-11 w-full justify-between md:w-auto md:justify-center" do %>
+              <span><%= t("programs_page.view", program: program.title) %></span>
+              <span class="btn-badge"><%= lucide_icon "arrow-up-right", class: "size-4" %></span>
+            <% end %>
+          <% else %>
+            <%= link_to program_path(program), class: "btn-card-secondary mt-8 min-h-11 w-full md:w-auto" do %>
+              <span><%= t("programs_page.view", program: program.title) %></span>
+              <%= lucide_icon "arrow-up-right", class: "size-4 pb-btn-arrow" %>
+            <% end %>
+          <% end %>
+        </div>
+
+        <div class="<%= style[:image_frame_class] %>">
+          <%= image_tag program.image, alt: program.image_alt, class: "size-full object-cover grayscale contrast-115 transition duration-500 hover:grayscale-0", loading: "lazy", decoding: "async" %>
+        </div>
+      </article>
+    </div>
+  </section>
+<% end %>
+
+<section class="<%= editorial_band_classes(surface: :colophon, height: :monumental) %>" aria-labelledby="programs-cta-title">
+  <div class="<%= editorial_container_classes(:detail, "grid grid-cols-1 items-center gap-y-10 md:grid-cols-12 md:gap-x-0") %>">
+    <div class="text-center md:col-span-6 md:pr-12 md:text-left">
+      <h2 id="programs-cta-title" class="font-sans text-3xl font-bold leading-[1.12] tracking-[-0.025em] text-bone sm:text-4xl lg:text-[2.75rem]">
+        <%= t("programs_page.cta_title_line_one") %>
+        <span class="block font-normal text-bone/50"><%= t("programs_page.cta_title_line_two") %></span>
+      </h2>
+      <p class="mx-auto mt-5 max-w-md text-sm leading-relaxed text-bone/60 md:mx-0">
+        <%= t("programs_page.cta_text") %>
+      </p>
+    </div>
+    <div class="flex flex-col items-stretch gap-3 sm:flex-row sm:items-center md:col-span-6 md:justify-start">
+      <%= link_to Academy.whatsapp_url(t("academy.join_message")), target: "_blank", rel: "noopener noreferrer", class: "btn-primary min-h-11 w-full justify-between md:w-auto md:justify-center" do %>
+        <span><%= t("home.cta_primary") %></span>
+        <span class="btn-badge"><%= lucide_icon "arrow-up-right", class: "size-4" %></span>
+      <% end %>
+      <%= link_to about_us_path, class: "btn-ghost min-h-11 w-full justify-center md:w-auto" do %>
+        <span><%= t("programs_page.cta_secondary") %></span>
+        <%= lucide_icon "arrow-right", class: "size-4 pb-btn-arrow-x" %>
+      <% end %>
+    </div>
+  </div>
 </section>

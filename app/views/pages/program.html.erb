@@ -4,84 +4,121 @@
   <%= tag.script program_structured_data(@program), type: "application/ld+json" %>
 <% end %>
 
-<section aria-labelledby="program-title">
-  <%= link_to program_back_path, class: "inline-flex items-center gap-2 text-xs font-bold uppercase tracking-widest text-bone/65 transition-colors hover:text-blood" do %>
-    <%= lucide_icon "chevron-left", class: "size-4" %><%= program_back_label %>
-  <% end %>
-  <h1 id="program-title" class="display mt-6 text-6xl sm:text-8xl lg:text-9xl"><%= @program.heading %></h1>
-  <p class="mt-6 max-w-2xl text-lg text-bone/75"><%= @program.subtitle %></p>
-  <%= link_to Academy.whatsapp_url(@program.whatsapp_message), target: "_blank", rel: "noopener noreferrer", class: "btn-primary mt-8" do %>
-    <span><%= t("programs_page.cta") %></span>
-    <span class="btn-badge"><%= lucide_icon "arrow-up-right", class: "size-4" %></span>
-  <% end %>
+<section class="<%= editorial_band_classes(surface: :hero, height: :feature) %>" aria-labelledby="program-title">
+  <div class="<%= editorial_container_classes(:detail) %>">
+    <%= link_to program_back_path, class: "inline-flex items-center gap-2 text-xs font-bold uppercase tracking-widest text-bone/65 transition-colors hover:text-blood" do %>
+      <%= lucide_icon "chevron-left", class: "size-4" %><%= program_back_label %>
+    <% end %>
+    <h1 id="program-title" class="display mt-6 text-6xl text-bone sm:text-8xl lg:text-[7.5rem]"><%= @program.heading %></h1>
+    <p class="mt-6 max-w-2xl text-base leading-relaxed text-bone/75 sm:text-lg"><%= @program.subtitle %></p>
+    <%= link_to Academy.whatsapp_url(@program.whatsapp_message), target: "_blank", rel: "noopener noreferrer", class: "btn-primary mt-8 min-h-11 w-full justify-between md:w-auto md:justify-center" do %>
+      <span><%= t("programs_page.cta") %></span>
+      <span class="btn-badge"><%= lucide_icon "arrow-up-right", class: "size-4" %></span>
+    <% end %>
+
+    <div class="pb-parallax-scope mt-10 aspect-[16/10] w-full overflow-hidden border border-white/[0.10] bg-card-dark lg:aspect-[21/9] [clip-path:polygon(0_0,100%_0,100%_100%,8%_100%,0_calc(100%-3rem))]">
+      <%= image_tag @program.image, alt: @program.image_alt, class: "pb-parallax-media size-full object-cover grayscale contrast-115", fetchpriority: "high" %>
+    </div>
+  </div>
 </section>
 
-<div class="pb-parallax-scope aspect-[4/3] overflow-hidden sm:aspect-[16/9] lg:aspect-[21/9] [clip-path:polygon(0_0,100%_0,100%_100%,8%_100%,0_calc(100%-3rem))]">
-  <%= image_tag @program.image, alt: @program.image_alt, class: "pb-parallax-media size-full object-cover grayscale contrast-125", fetchpriority: "high" %>
-</div>
-
-<section class="grid gap-10 lg:grid-cols-3" aria-labelledby="program-about-title">
-  <h2 id="program-about-title" class="display text-4xl lg:text-5xl"><%= t("programs_page.about") %></h2>
-  <p class="text-lg leading-relaxed text-bone/80 lg:col-span-2"><%= @program.about %></p>
-</section>
-
-<section class="grid gap-10 lg:grid-cols-3" aria-labelledby="program-schedule-title">
-  <h2 id="program-schedule-title" class="display text-4xl lg:text-5xl"><%= t("programs_page.schedule") %></h2>
-  <dl class="space-y-3 lg:col-span-2">
-    <% @program.schedule.each do |slot| %>
-      <div class="flex items-baseline justify-between gap-4 border-b border-bone/15 pb-3 text-lg">
-        <dt class="text-bone/65"><%= slot[:days] %></dt>
-        <dd class="font-semibold"><%= slot[:time] %></dd>
+<section class="<%= editorial_band_classes(surface: :graphite, height: :feature) %>" aria-labelledby="program-about-title">
+  <div class="<%= editorial_container_classes(:detail) %>">
+    <div class="divide-y divide-white/[0.07]">
+      <div class="grid grid-cols-1 gap-6 pb-12 lg:grid-cols-12 lg:gap-10">
+        <h2 id="program-about-title" class="display text-4xl text-bone lg:col-span-4 lg:text-5xl"><%= t("programs_page.about") %></h2>
+        <p class="text-base leading-relaxed text-bone/80 sm:text-lg lg:col-span-8"><%= @program.about %></p>
       </div>
-    <% end %>
-  </dl>
+
+      <div class="grid grid-cols-1 gap-6 pt-12 lg:grid-cols-12 lg:gap-10">
+        <h2 id="program-schedule-title" class="display text-4xl text-bone lg:col-span-4 lg:text-5xl"><%= t("programs_page.schedule") %></h2>
+        <dl class="divide-y divide-white/[0.07] lg:col-span-8">
+          <% @program.schedule.each do |slot| %>
+            <div class="flex items-baseline justify-between gap-4 py-3.5 text-lg">
+              <dt class="text-bone/65"><%= slot[:days] %></dt>
+              <dd class="text-right font-semibold tabular-nums text-bone"><%= slot[:time] %></dd>
+            </div>
+          <% end %>
+        </dl>
+      </div>
+    </div>
+  </div>
 </section>
 
-<section class="grid gap-10 lg:grid-cols-3" aria-labelledby="program-benefits-title">
-  <h2 id="program-benefits-title" class="display text-4xl lg:text-5xl"><%= t("programs_page.benefits") %></h2>
-  <ol class="space-y-6 lg:col-span-2">
-    <% @program.benefits.each_with_index do |benefit, index| %>
-      <li class="grid grid-cols-[3rem_1fr] gap-4 border-b border-bone/15 pb-6">
-        <span class="display text-2xl text-blood"><%= format("%02d", index + 1) %></span>
-        <div>
-          <h3 class="text-lg font-semibold"><%= benefit[:title] %></h3>
-          <p class="mt-1 text-bone/75"><%= benefit[:text] %></p>
-        </div>
-      </li>
-    <% end %>
-  </ol>
+<section class="<%= editorial_band_classes(surface: :warm_bone, height: :feature) %>" aria-labelledby="program-benefits-title">
+  <div class="<%= editorial_container_classes(:detail) %>">
+    <h2 id="program-benefits-title" class="display text-4xl text-warm-ink sm:text-5xl"><%= t("programs_page.benefits") %></h2>
+    <ol class="mt-8 grid grid-cols-1 gap-4 sm:grid-cols-2">
+      <% @program.benefits.each_with_index do |benefit, index| %>
+        <li class="border border-warm-ink/[0.08] bg-warm-card p-6 lg:p-7">
+          <span class="display tabular-nums text-2xl text-blood"><%= format("%02d", index + 1) %></span>
+          <h3 class="mt-3 text-lg font-bold text-warm-ink"><%= benefit[:title] %></h3>
+          <p class="mt-2 text-sm leading-relaxed text-[#3F3F46]"><%= benefit[:text] %></p>
+        </li>
+      <% end %>
+    </ol>
+  </div>
 </section>
 
 <% if @program.faqs.any? %>
-  <section class="grid gap-10 lg:grid-cols-3" aria-labelledby="program-faqs-title">
-    <h2 id="program-faqs-title" class="display text-4xl lg:text-5xl"><%= t("programs_page.faqs") %></h2>
-    <div class="border-t border-bone/15 lg:col-span-2">
-      <% @program.faqs.each_with_index do |faq, index| %>
-        <details class="group border-b border-bone/15" <%= "open" if index.zero? %>>
-          <summary class="flex cursor-pointer list-none items-center justify-between gap-4 py-5 text-lg font-semibold transition-colors hover:text-blood [&::-webkit-details-marker]:hidden">
-            <span><%= faq[:question] %></span>
-            <%= lucide_icon "chevron-down", class: "size-5 shrink-0 text-blood transition-transform group-open:rotate-180" %>
-          </summary>
-          <p class="pb-5 pr-8 leading-relaxed text-bone/75"><%= faq[:answer] %></p>
-        </details>
-      <% end %>
+  <section class="<%= editorial_band_classes(surface: :obsidian, height: :feature) %>" aria-labelledby="program-faqs-title">
+    <div class="<%= editorial_container_classes(:detail, "grid grid-cols-1 gap-8 lg:grid-cols-12") %>">
+      <h2 id="program-faqs-title" class="display text-4xl text-bone lg:col-span-4 lg:text-5xl"><%= t("programs_page.faqs") %></h2>
+      <div class="divide-y divide-white/[0.07] lg:col-span-8">
+        <% @program.faqs.each_with_index do |faq, index| %>
+          <details class="group" <%= "open" if index.zero? %>>
+            <summary class="flex cursor-pointer list-none items-center justify-between gap-4 py-5 text-lg font-semibold transition-colors hover:text-blood [&::-webkit-details-marker]:hidden">
+              <span><%= faq[:question] %></span>
+              <%= lucide_icon "chevron-down", class: "size-5 shrink-0 text-blood transition-transform group-open:rotate-180" %>
+            </summary>
+            <p class="pb-5 pr-8 text-sm leading-relaxed text-bone/75 sm:text-base"><%= faq[:answer] %></p>
+          </details>
+        <% end %>
+      </div>
     </div>
   </section>
 <% end %>
 
-<section aria-labelledby="other-programs-title">
-  <h2 id="other-programs-title" class="display mb-8 text-4xl lg:text-5xl"><%= t("programs_page.other_programs") %></h2>
-  <div class="grid gap-px border border-bone/15 bg-bone/15 sm:grid-cols-2 lg:grid-cols-3">
-    <% Program.others(@program.key).each do |other| %>
-      <%= link_to program_path(other), class: "group flex flex-col justify-between bg-ink p-6 transition-colors hover:bg-bone/[0.04]" do %>
-        <div>
-          <div class="flex items-start justify-between gap-4">
-            <h3 class="display text-3xl transition-colors group-hover:text-blood"><%= other.title %></h3>
-            <%= lucide_icon "arrow-up-right", class: "size-5 shrink-0 text-bone/50 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-blood" %>
+<% others_style = other_programs_section_style(@program) %>
+<section class="<%= others_style[:band_classes] %>" aria-labelledby="other-programs-title">
+  <div class="<%= editorial_container_classes(:detail) %>">
+    <h2 id="other-programs-title" class="display mb-8 text-4xl text-bone lg:text-5xl"><%= t("programs_page.other_programs") %></h2>
+    <div class="<%= adaptive_grid_classes(@other_programs.size) %>">
+      <% @other_programs.each do |other| %>
+        <%= link_to program_path(other), class: others_style[:card_class] do %>
+          <div>
+            <div class="flex items-start justify-between gap-4">
+              <h3 class="display text-3xl transition-colors group-hover:text-blood"><%= other.title %></h3>
+              <%= lucide_icon "arrow-up-right", class: "size-5 shrink-0 text-bone/50 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-blood" %>
+            </div>
+            <p class="mt-3 text-sm text-bone/70"><%= other.summary %></p>
           </div>
-          <p class="mt-3 text-sm text-bone/70"><%= other.summary %></p>
-        </div>
+        <% end %>
       <% end %>
-    <% end %>
+    </div>
+  </div>
+</section>
+
+<section class="<%= editorial_band_classes(surface: :colophon, height: :monumental) %>" aria-labelledby="detail-cta-title">
+  <div class="<%= editorial_container_classes(:detail, "grid grid-cols-1 items-center gap-y-10 md:grid-cols-12 md:gap-x-0") %>">
+    <div class="text-center md:col-span-6 md:pr-12 md:text-left">
+      <h2 id="detail-cta-title" class="display text-4xl text-bone sm:text-5xl lg:text-6xl">
+        <%= t("programs_page.detail_cta_prefix") %>
+        <span class="text-blood"><%= t("programs_page.detail_cta_accent") %></span>
+      </h2>
+      <p class="mx-auto mt-5 max-w-md text-base leading-relaxed text-bone/75 md:mx-0">
+        <%= t("programs_page.detail_cta_text", program: @program.title) %>
+      </p>
+    </div>
+    <div class="flex flex-col items-stretch gap-3 sm:flex-row sm:items-center md:col-span-6 md:justify-start">
+      <%= link_to Academy.whatsapp_url(@program.whatsapp_message), target: "_blank", rel: "noopener noreferrer", class: "btn-primary min-h-11 w-full justify-between md:w-auto md:justify-center" do %>
+        <span><%= t("programs_page.cta") %></span>
+        <span class="btn-badge"><%= lucide_icon "arrow-up-right", class: "size-4" %></span>
+      <% end %>
+      <%= link_to programs_path, class: "btn-ghost min-h-11 w-full justify-center md:w-auto" do %>
+        <span><%= t("programs_page.back") %></span>
+        <%= lucide_icon "arrow-right", class: "size-4 pb-btn-arrow-x" %>
+      <% end %>
+    </div>
   </div>
 </section>

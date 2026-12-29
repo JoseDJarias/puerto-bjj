@@ -1,45 +1,19 @@
-<section class="border-y border-bone/15 bg-bone/[0.02] py-8 lg:py-10" aria-label="<%= t("home.quick_nav.title") %>">
-  <div class="flex flex-col gap-6 lg:flex-row lg:items-center lg:justify-between">
-    <div>
+<section class="<%= editorial_band_classes(surface: :graphite, height: :reading) %>" aria-label="<%= t("home.quick_nav.title") %>">
+  <div class="pb-reveal <%= editorial_container_classes(:home, "grid grid-cols-1 items-center gap-8 lg:grid-cols-12 lg:gap-10") %>" data-controller="reveal">
+    <div class="lg:col-span-4">
       <p class="eyebrow"><%= t("home.quick_nav.eyebrow") %></p>
-      <h2 class="display mt-2 text-2xl sm:text-3xl text-bone"><%= t("home.quick_nav.title") %></h2>
+      <h2 class="display mt-2 text-3xl text-bone sm:text-4xl"><%= t("home.quick_nav.title") %></h2>
     </div>
 
-    <div class="grid grid-cols-2 gap-3 sm:grid-cols-4 lg:gap-4">
-      <%# Acceso a Disciplinas %>
-      <%= link_to "#disciplinas", class: "group flex flex-col justify-between border border-bone/15 bg-ink p-4 transition-all hover:border-blood hover:bg-bone/[0.03]" do %>
-        <div class="flex items-center justify-between">
-          <span class="text-xs font-bold uppercase tracking-wider text-bone group-hover:text-blood transition-colors"><%= t("home.quick_nav.programs") %></span>
-          <%= lucide_icon "arrow-down-right", class: "size-4 text-bone/40 transition-transform group-hover:translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-blood" %>
-        </div>
-        <p class="mt-2 text-[11px] text-bone/65 line-clamp-1"><%= t("home.quick_nav.programs_desc") %></p>
-      <% end %>
-
-      <%# Acceso a Horarios %>
-      <%= link_to "#schedule-title", class: "group flex flex-col justify-between border border-bone/15 bg-ink p-4 transition-all hover:border-blood hover:bg-bone/[0.03]" do %>
-        <div class="flex items-center justify-between">
-          <span class="text-xs font-bold uppercase tracking-wider text-bone group-hover:text-blood transition-colors"><%= t("home.quick_nav.schedule") %></span>
-          <%= lucide_icon "arrow-down-right", class: "size-4 text-bone/40 transition-transform group-hover:translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-blood" %>
-        </div>
-        <p class="mt-2 text-[11px] text-bone/65 line-clamp-1"><%= t("home.quick_nav.schedule_desc") %></p>
-      <% end %>
-
-      <%# Acceso a Precios %>
-      <%= link_to "#precios", class: "group flex flex-col justify-between border border-bone/15 bg-ink p-4 transition-all hover:border-blood hover:bg-bone/[0.03]" do %>
-        <div class="flex items-center justify-between">
-          <span class="text-xs font-bold uppercase tracking-wider text-bone group-hover:text-blood transition-colors"><%= t("home.quick_nav.pricing") %></span>
-          <%= lucide_icon "arrow-down-right", class: "size-4 text-bone/40 transition-transform group-hover:translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-blood" %>
-        </div>
-        <p class="mt-2 text-[11px] text-bone/65 line-clamp-1"><%= t("home.quick_nav.pricing_desc") %></p>
-      <% end %>
-
-      <%# Acceso a Ubicación / Mapa %>
-      <%= link_to "#contacto", class: "group flex flex-col justify-between border border-blood/50 bg-ink p-4 transition-all hover:border-blood hover:bg-blood/10" do %>
-        <div class="flex items-center justify-between">
-          <span class="text-xs font-bold uppercase tracking-wider text-blood"><%= t("home.quick_nav.location") %></span>
-          <%= lucide_icon "map-pin", class: "size-4 text-blood" %>
-        </div>
-        <p class="mt-2 text-[11px] text-bone/60 line-clamp-1"><%= t("home.quick_nav.location_desc") %></p>
+    <div class="grid grid-cols-2 gap-3.5 sm:grid-cols-4 sm:gap-4 lg:col-span-8">
+      <% quick_nav_items.each do |item| %>
+        <%= link_to item[:href], class: item[:card_class] do %>
+          <div class="flex items-center justify-between gap-2">
+            <span class="<%= item[:label_class] %>"><%= item[:label] %></span>
+            <%= lucide_icon item[:icon], class: item[:icon_class] %>
+          </div>
+          <p class="mt-3 line-clamp-2 text-xs text-bone/60"><%= item[:desc] %></p>
+        <% end %>
       <% end %>
     </div>
   </div>

@@ -1,26 +1,28 @@
-<section class="pb-parallax-scope grid items-center gap-10 md:grid-cols-12 lg:gap-14" aria-labelledby="hero-title">
-  <div class="md:col-span-6 lg:col-span-7">
-    <div data-hero-stage="lead">
-      <% phrase = weekly_phrase %>
-      <h1 id="hero-title" class="display text-5xl sm:text-7xl lg:text-[7rem] xl:text-[8rem]">
-        <%= phrase[:white] %>
-        <span class="text-blood"><%= phrase[:red] %></span>
-      </h1>
+<section class="<%= editorial_band_classes(surface: :hero, height: :monumental, extra: "pb-parallax-scope") %>" aria-labelledby="hero-title">
+  <div class="<%= editorial_container_classes(:home, "grid grid-cols-1 items-center gap-10 md:grid-cols-12 lg:gap-12") %>">
+    <div class="text-center md:col-span-6 md:text-left lg:col-span-7">
+      <div data-hero-stage="lead">
+        <% phrase = weekly_phrase %>
+        <h1 id="hero-title" class="display text-5xl sm:text-7xl lg:text-[6.25rem] xl:text-[7rem]">
+          <%= phrase[:white] %>
+          <span class="text-blood"><%= phrase[:red] %></span>
+        </h1>
+      </div>
+      <p class="mx-auto mt-5 max-w-lg text-base leading-relaxed text-bone/75 sm:text-lg md:mx-0" data-hero-stage="support"><%= t("home.lead") %></p>
+      <div class="mt-8 flex flex-col items-stretch gap-3 md:flex-row md:items-center" data-hero-stage="cta">
+        <%= link_to Academy.whatsapp_url(t("academy.join_message")), target: "_blank", rel: "noopener noreferrer", class: "btn-primary min-h-11 w-full justify-between md:w-auto md:justify-center" do %>
+          <span><%= t("home.cta_primary") %></span>
+          <span class="btn-badge"><%= lucide_icon "arrow-up-right", class: "size-4" %></span>
+        <% end %>
+        <%= link_to programs_path, class: "btn-ghost min-h-11 w-full justify-center md:w-auto" do %>
+          <span><%= t("home.cta_secondary") %></span>
+          <%= lucide_icon "arrow-right", class: "size-4 pb-btn-arrow-x" %>
+        <% end %>
+      </div>
     </div>
-    <p class="mt-5 max-w-lg text-base text-bone/70 sm:text-lg" data-hero-stage="support"><%= t("home.lead") %></p>
-    <div class="mt-8 flex flex-col gap-3 sm:flex-row sm:items-center" data-hero-stage="cta">
-      <%= link_to Academy.whatsapp_url(t("academy.join_message")), target: "_blank", rel: "noopener noreferrer", class: "btn-primary" do %>
-        <span><%= t("home.cta_primary") %></span>
-        <span class="btn-badge"><%= lucide_icon "arrow-up-right", class: "size-4" %></span>
-      <% end %>
-      <%= link_to programs_path, class: "btn-ghost" do %>
-        <span><%= t("home.cta_secondary") %></span>
-        <%= lucide_icon "arrow-right", class: "size-4 pb-btn-arrow-x" %>
-      <% end %>
-    </div>
-  </div>
 
-  <div class="md:col-span-6 lg:col-span-5" data-hero-stage="media">
-    <%= render "pages/partials/carousel", slides: slides %>
+    <div class="md:col-span-6 lg:col-span-5" data-hero-stage="media">
+      <%= render "pages/partials/carousel", slides: slides %>
+    </div>
   </div>
 </section>

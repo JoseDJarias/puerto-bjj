@@ -1,10 +1,12 @@
-<% if alert.present? %>
-  <div popover class="flash" style="--flash-position: 5rem;" data-controller="element-removal" data-action="animationend->element-removal#remove" role="alert"><%= alert %></div>
-<% end %>
+<section class="mx-auto w-full max-w-5xl space-y-6 px-4 py-10 sm:px-6 lg:px-8 lg:py-14">
+  <% if alert.present? %>
+    <div popover class="flash" style="--flash-position: 5rem;" data-controller="element-removal" data-action="animationend->element-removal#remove" role="alert"><%= alert %></div>
+  <% end %>
 
-<h1 class="font-bold text-4xl mbe-4">Forgot your password?</h1>
+  <h1 class="font-bold text-4xl mbe-4">Forgot your password?</h1>
 
-<%= form_with url: passwords_path, class: "flex flex-col gap" do |form| %>
-  <%= form.email_field :email_address, required: true, autofocus: true, autocomplete: "username", placeholder: "Enter your email address", value: params[:email_address], class: "input" %>
-  <%= form.submit "Email reset instructions", class: "btn btn--primary i-min" %>
-<% end %>
+  <%= form_with url: passwords_path, class: "flex flex-col gap" do |form| %>
+    <%= form.email_field :email_address, required: true, autofocus: true, autocomplete: "username", placeholder: "Enter your email address", value: params[:email_address], class: "input" %>
+    <%= form.submit "Email reset instructions", class: "btn btn--primary i-min" %>
+  <% end %>
+</section>
