@@ -1,0 +1,14 @@
+<div class="<%= wrapper_class %>" role="group" aria-label="<%= t("home.carousel_thumbs_label") %>">
+  <% slides.each do |slide| %>
+    <button type="button"
+            class="<%= hero_thumb_button_class(active: slide[:active], variant: variant) %>"
+            aria-label="<%= slide[:thumb_aria_label] %>"
+            aria-current="<%= slide[:active] %>"
+            data-carousel-target="thumb"
+            data-slide-index="<%= slide[:index] %>"
+            data-carousel-index-param="<%= slide[:index] %>"
+            data-action="click->carousel#go mouseenter->carousel#pauseOnHover mouseleave->carousel#start focusin->carousel#pauseOnFocus focusout->carousel#start">
+      <%= image_tag slide[:mobile_image], **slide[:thumb_image_options] %>
+    </button>
+  <% end %>
+</div>

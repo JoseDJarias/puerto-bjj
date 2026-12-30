@@ -1,5 +1,13 @@
 module PagesHelper
-  SLIDE_IMAGES = %w[home/jiujitsugi-hero.jpeg home/jiujitsugiclass-hero.jpeg home/kids-hero.jpeg home/mma-hero.jpeg home/nogi-hero.jpeg].freeze
+  HERO_SLIDES = [
+    { desktop_image: "home/jiujitsugi-hero.webp", mobile_image: "home/jiujitsugi-hero-sm.webp", width: 1440, height: 1920, desktop_position: "lg:object-[50%_38%]", thumb_position: "object-[50%_38%]" },
+    { desktop_image: "home/jiujitsugiclass-hero.webp", mobile_image: "home/jiujitsugiclass-hero-sm.webp", width: 1200, height: 1600, desktop_position: "lg:object-[50%_50%]", thumb_position: "object-[50%_50%]" },
+    { desktop_image: "home/kids-hero.webp", mobile_image: "home/kids-hero-sm.webp", width: 1200, height: 1600, desktop_position: "lg:object-[50%_68%]", thumb_position: "object-[50%_68%]" },
+    { desktop_image: "home/mma-hero.webp", mobile_image: "home/mma-hero-sm.webp", width: 1200, height: 1600, desktop_position: "lg:object-[50%_68%]", thumb_position: "object-[50%_68%]" },
+    { desktop_image: "home/nogi-hero.webp", mobile_image: "home/nogi-hero-sm.webp", width: 1200, height: 1600, desktop_position: "lg:object-[50%_72%]", thumb_position: "object-[50%_72%]" }
+  ].freeze
+  HERO_MOBILE_WIDTH = 750
+  HERO_SIZES = "100vw".freeze
   EDITORIAL_SURFACES = {
     obsidian: "w-full bg-ink text-bone",
     hero: "pb-surface-hero w-full text-bone",
@@ -151,8 +159,44 @@ module PagesHelper
     "https://wa.me/#{DELTA_ORIONIS_WHATSAPP}?text=#{ERB::Util.url_encode(t("home.delta_orionis.whatsapp_message"))}"
   end
 
+  def hero_slides
+    total = HERO_SLIDES.size
+    HERO_SLIDES.zip(t("home.slides")).each_with_index.map do |(asset, copy), index|
+      active = index.zero?
+      copy = copy.symbolize_keys if copy.respond_to?(:symbolize_keys)
+      srcset = "#{image_path(asset[:mobile_image])} #{HERO_MOBILE_WIDTH}w, #{image_path(asset[:desktop_image])} #{asset[:width]}w"
+
+      {
+        index: index,
+        image: asset[:desktop_image],
+        mobile_image: asset[:mobile_image],
+        srcset: srcset,
+        sizes: HERO_SIZES,
+        label: copy[:label],
+        alt: copy[:alt],
+        active: active,
+        slide_class: hero_slide_class(active: active),
+        protagonist_options: hero_protagonist_image_options(alt: copy[:alt], active: active, asset: asset, srcset: srcset),
+        thumb_image_options: hero_thumb_image_options(position: asset[:thumb_position]),
+        aria_label: t("home.carousel_slide", number: index + 1, total: total),
+        thumb_aria_label: t("home.carousel_goto", number: index + 1)
+      }
+    end
+  end
+
   def carousel_slides
-    SLIDE_IMAGES.zip(t("home.slides")).map { |image, copy| copy.merge(image: image) }
+    hero_slides
+  end
+
+  def hero_thumb_button_class(active:, variant:)
+    size_class = variant == :desktop ? "h-9 w-14 sm:h-10 sm:w-16" : "h-8 w-12"
+    state_class = active ? "ring-1 ring-white opacity-100" : "ring-1 ring-white/15 opacity-45"
+
+    [
+      "pb-hero-thumb relative shrink-0 overflow-hidden rounded-md cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-bone",
+      size_class,
+      state_class
+    ].join(" ")
   end
 
   def program_back_path
@@ -171,26 +215,49 @@ module PagesHelper
     end
   end
 
- HERO_TITLES = [
-    { white: "EL TATAMI TE",    red: "ESPERA" },
-    { white: "APRENDE A",       red: "LUCHAR" },
-    { white: "SUPERA TUS",      red: "LÍMITES" },
-    { white: "DA EL PRIMER",    red: "PASO" },
-    { white: "DOMINA LA",       red: "TÉCNICA" },
-    { white: "ENTRA AL",        red: "TATAMI" },
-    { white: "APRENDE A",       red: "DEFENDERTE" },
-    { white: "PONTE A",         red: "PRUEBA" },
-    { white: "NUNCA DEJES DE",  red: "APRENDER" },
-    { white: "CAMBIA TU",       red: "ENFOQUE" }
-  ].freeze
-
   def weekly_phrase
-    return nil if HERO_TITLES.empty?
+    titles = t("home.hero_titles", default: [])
+    return nil if titles.empty?
 
     current_week = Date.current.cweek
-    index = current_week % HERO_TITLES.size
-    HERO_TITLES[index]
+    title = titles[current_week % titles.size]
+    title.respond_to?(:symbolize_keys) ? title.symbolize_keys : title
   end
+
+  private
+
+  def hero_slide_class(active:)
+    visibility = active ? "z-[1] opacity-100" : "pointer-events-none z-0 opacity-0"
+    "absolute inset-0 #{visibility} transition-opacity duration-1000 ease-out motion-reduce:transition-none"
+  end
+
+  def hero_protagonist_image_options(alt:, active:, asset:, srcset:)
+    {
+      alt: alt,
+      width: asset[:width],
+      height: asset[:height],
+      srcset: srcset,
+      sizes: HERO_SIZES,
+      loading: (active ? "eager" : "lazy"),
+      decoding: (active ? "sync" : "async"),
+      fetchpriority: (active ? "high" : "low"),
+      class: "h-full w-full object-cover object-center opacity-100 #{asset[:desktop_position]}"
+    }
+  end
+
+  def hero_thumb_image_options(position:)
+    {
+      alt: "",
+      width: 64,
+      height: 40,
+      loading: "lazy",
+      decoding: "async",
+      fetchpriority: "low",
+      class: "h-full w-full object-cover #{position}"
+    }
+  end
+
+  public
 
   def programs_structured_data(programs)
     payload = {

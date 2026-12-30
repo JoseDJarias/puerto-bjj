@@ -1,6 +1,6 @@
 import { Controller } from "@hotwired/stimulus"
 
-const EASE_OUT = "cubic-bezier(0.22, 1, 0.36, 1)"
+const EASE_OUT = "cubic-bezier(0.23, 1, 0.32, 1)"
 
 export default class extends Controller {
   static values = {
@@ -34,12 +34,12 @@ export default class extends Controller {
     this.schedule(() => {
       this.element.classList.add("is-exiting")
       this.choreographHero()
-    }, 880)
+    }, 540)
 
     this.schedule(() => {
       this.element.classList.remove("is-active", "is-exiting")
       this.element.remove()
-    }, 1520)
+    }, 920)
   }
 
   disconnect() {
@@ -81,23 +81,25 @@ export default class extends Controller {
   }
 
   choreographHero() {
-    this.animateStage("media", [ { transform: "scale(1.06)" }, { transform: "scale(1)" } ], 720, 0)
-    this.animateStage("lead", [ { opacity: 0, transform: "translate3d(0, 16px, 0)" }, { opacity: 1, transform: "translate3d(0, 0, 0)" } ], 560, 70)
-    this.animateStage("support", [ { opacity: 0, transform: "translate3d(0, 12px, 0)" }, { opacity: 1, transform: "translate3d(0, 0, 0)" } ], 480, 150)
-    this.animateStage("cta", [ { opacity: 0, transform: "translate3d(0, 10px, 0)" }, { opacity: 1, transform: "translate3d(0, 0, 0)" } ], 440, 220)
+    this.animateStage("media", [ { transform: "scale(1.03)" }, { transform: "scale(1)" } ], 620, 0)
+    this.animateStage("lead", [ { opacity: 0, transform: "translate3d(0, 16px, 0)" }, { opacity: 1, transform: "translate3d(0, 0, 0)" } ], 480, 0)
+    this.animateStage("meta", [ { opacity: 0, transform: "translate3d(0, 16px, 0)" }, { opacity: 1, transform: "translate3d(0, 0, 0)" } ], 440, 70)
+    this.animateStage("support", [ { opacity: 0, transform: "translate3d(0, 16px, 0)" }, { opacity: 1, transform: "translate3d(0, 0, 0)" } ], 420, 120)
+    this.animateStage("cta", [ { opacity: 0, transform: "translate3d(0, 16px, 0)" }, { opacity: 1, transform: "translate3d(0, 0, 0)" } ], 400, 160)
   }
 
   animateStage(stageName, keyframes, duration, delay) {
-    const el = document.querySelector(`[data-hero-stage="${stageName}"]`)
-    if (!el || typeof el.animate !== "function") return
+    document.querySelectorAll(`[data-hero-stage="${stageName}"]`).forEach((el) => {
+      if (typeof el.animate !== "function") return
 
-    const anim = el.animate(keyframes, {
-      duration,
-      delay,
-      easing: EASE_OUT,
-      fill: "backwards"
+      const anim = el.animate(keyframes, {
+        duration,
+        delay,
+        easing: EASE_OUT,
+        fill: "backwards"
+      })
+      this.animations.push(anim)
     })
-    this.animations.push(anim)
   }
 
   schedule(callback, delayMs) {

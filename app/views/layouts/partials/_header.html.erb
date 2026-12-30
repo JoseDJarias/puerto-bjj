@@ -1,4 +1,4 @@
-<header class="sticky top-0 z-40 bg-ink/95 backdrop-blur" data-controller="menu" data-action="keydown.esc@window->menu#hide turbo:before-cache@document->menu#hide">
+<%= tag.header(**site_header_attributes) do %>
   <div class="mx-auto flex h-16 w-full max-w-6xl items-center justify-between gap-6 px-4 sm:px-6 lg:px-8">
     <%= link_to root_path, class: "flex items-center gap-3", aria: { label: t("academy.name") } do %>
       <%= image_tag "home/logo.png", alt: "", class: "h-9 w-9 object-contain" %>
@@ -18,7 +18,7 @@
     </div>
   </div>
 
-  <nav id="mobile-menu" class="overscroll-none bg-ink md:hidden" aria-label="<%= t("nav.label") %>" data-menu-target="panel" hidden>
+  <nav id="mobile-menu" class="max-h-[calc(100dvh-4rem)] overflow-y-auto overscroll-none bg-ink md:hidden" aria-label="<%= t("nav.label") %>" data-menu-target="panel" hidden>
     <div class="mx-auto flex w-full max-w-6xl flex-col px-4 py-4 sm:px-6">
       <%= render "layouts/partials/nav_links", link_class: "display border-b border-bone/10 py-4 text-3xl" %>
       <%= link_to Academy.whatsapp_url(t("academy.join_message")), target: "_blank", rel: "noopener noreferrer", class: "btn-primary mt-6 w-full justify-between" do %>
@@ -31,4 +31,4 @@
   <div class="pointer-events-none absolute inset-x-0 bottom-0 h-0.5 overflow-hidden" aria-hidden="true">
     <div class="pb-scroll-meter h-full w-full bg-blood"></div>
   </div>
-</header>
+<% end %>

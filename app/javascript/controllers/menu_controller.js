@@ -20,5 +20,6 @@ export default class extends Controller {
     this.openIconTarget.hidden = open
     this.closeIconTarget.hidden = !open
     this.buttonTarget.setAttribute("aria-expanded", String(open))
+    this.element.dataset.menuOpen = open ? "true" : "false"
   }
 }

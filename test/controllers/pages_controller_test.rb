@@ -2,16 +2,29 @@ require "test_helper"
 
 class PagesControllerTest < ActionDispatch::IntegrationTest
   test "should get explore" do
-    get root_url
+    assert_queries_count(0) do
+      get root_url
+    end
     assert_response :success
     assert_select '[data-controller="preloader"]'
+    assert_select 'header.fixed.pb-header-home[data-controller="menu navbar-scroll"]'
+    assert_select 'section#hero[data-controller="carousel"]'
+    assert_select 'section#hero [data-carousel-target="slide"]', count: 5
+    assert_select "section#hero .pb-hero-scrim-right"
+    assert_select "section#hero .pb-hero-scrim-vertical"
+    assert_select 'section#hero img[srcset][sizes][loading="eager"][decoding="sync"][fetchpriority="high"]', count: 1
+    assert_select 'link[rel="preload"][as="image"][imagesrcset][imagesizes][fetchpriority="high"]', count: 1
+    assert_select '[data-carousel-target="thumb"]', count: 10
+    assert_select "h1#hero-title", count: 1
     assert_select '[data-hero-stage="lead"]'
+    assert_select '[data-hero-stage="meta"]'
+    assert_select '[data-hero-stage="support"]'
+    assert_select '[data-hero-stage="cta"]'
     assert_select '[data-hero-stage="media"]'
     assert_select ".pb-scroll-meter"
     assert_select ".btn-nav"
     assert_select ".btn-primary .btn-badge"
     assert_select ".btn-card-primary .btn-badge-sm"
-    assert_select "section.pb-surface-hero"
     assert_select "section.bg-graphite"
     assert_select "section.bg-warm-bone"
     assert_select "section.pb-surface-colophon"
@@ -33,6 +46,8 @@ class PagesControllerTest < ActionDispatch::IntegrationTest
   test "should get about us" do
     get "/about-us"
     assert_response :success
+    assert_select "header.sticky"
+    assert_select "header.pb-header-home", count: 0
     assert_select "section.bg-warm-bone"
     assert_select "section.pb-surface-colophon"
     assert_not_includes response.body, "translation_missing"
@@ -52,6 +67,8 @@ class PagesControllerTest < ActionDispatch::IntegrationTest
     get programs_path
     assert_response :success
     assert_select '[data-controller="preloader"]', count: 0
+    assert_select "header.sticky"
+    assert_select "header.pb-header-home", count: 0
     assert_select "h1#programs-page-title", text: "Todas las disciplinas"
     assert_select "section.bg-warm-bone"
     assert_select "section.pb-surface-colophon"
@@ -73,6 +90,8 @@ class PagesControllerTest < ActionDispatch::IntegrationTest
       get program_path(program)
       assert_response :success
       assert_select '[data-controller="preloader"]', count: 0
+      assert_select "header.sticky"
+      assert_select "header.pb-header-home", count: 0
       assert_select "title", text: program.seo_title
       assert_select %(meta[name="description"][content="#{program.seo_description}"])
       assert_select "h1#program-title", text: program.heading

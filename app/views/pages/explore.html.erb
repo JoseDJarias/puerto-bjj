@@ -1,9 +1,14 @@
+<% slides = hero_slides %>
 <% content_for :show_preloader, true %>
+<% content_for :transparent_header, true %>
+<% content_for :head do %>
+  <link rel="preload" as="image" imagesrcset="<%= slides.first[:srcset] %>" imagesizes="<%= slides.first[:sizes] %>" fetchpriority="high">
+<% end %>
 <% content_for :structured_data do %>
   <%= render "shared/structured_data" %>
 <% end %>
 
-<%= render "pages/partials/hero", slides: carousel_slides %>
+<%= render "pages/partials/hero", slides: slides %>
 <%= render "pages/partials/quick_guide" %>
 <%= render "pages/partials/programs_index", programs: @programs %>
 <%= render "pages/partials/schedule", programs: @programs %>
