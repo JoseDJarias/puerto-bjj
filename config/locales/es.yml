@@ -216,6 +216,7 @@ es:
     location_eyebrow: "VISÍTANOS"
     location_title: "Ven a entrenar"
     map_title: "Mapa con la ubicación de Puerto Jiu-Jitsu"
+    map_loading: "Cargando mapa"
     delta_orionis:
       developed_by: "Desarrollado por"
       title_line_one: "¿Buscas un sitio así"

@@ -1,8 +1,18 @@
 <section id="contacto" class="<%= editorial_band_classes(surface: :obsidian, height: :monumental) %>" aria-labelledby="contact-title">
   <div class="pb-reveal <%= editorial_container_classes(:home, "grid grid-cols-1 items-center gap-y-10 md:grid-cols-12 md:gap-x-0") %>" data-controller="reveal">
     <div class="md:col-span-6 md:pr-12">
-      <div class="group relative aspect-[16/10] w-full overflow-hidden border border-white/[0.12] bg-card-dark md:aspect-auto md:min-h-[440px]">
-        <iframe class="size-full grayscale contrast-125" src="<%= Academy.maps_embed_url %>" title="<%= t("home.map_title") %>" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
+      <div class="pb-map-shell group relative aspect-[16/10] w-full overflow-hidden border border-white/[0.12] bg-card-dark md:aspect-auto md:h-[440px]"
+           data-controller="map-embed"
+           data-loaded="false"
+           data-action="turbo:before-cache@document->map-embed#beforeCache">
+        <div class="pb-map-placeholder flex flex-col items-center justify-center gap-3 text-center" aria-hidden="true">
+          <%= lucide_icon "map-pin", class: "size-6 text-bone/30" %>
+          <div class="space-y-1">
+            <p class="text-xs font-semibold uppercase tracking-[0.2em] text-bone/50"><%= t("footer.badge_location") %></p>
+            <p class="text-xs text-bone/35"><%= t("home.map_loading") %></p>
+          </div>
+        </div>
+        <iframe class="pb-map-frame absolute inset-0 size-full grayscale contrast-125" src="<%= Academy.maps_embed_url %>" title="<%= t("home.map_title") %>" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen data-action="load->map-embed#ready"></iframe>
         <div class="pointer-events-none absolute inset-0 z-10 bg-transparent group-hover:hidden"></div>
       </div>
     </div>

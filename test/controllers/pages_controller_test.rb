@@ -15,6 +15,8 @@ class PagesControllerTest < ActionDispatch::IntegrationTest
     assert_select "section.bg-graphite"
     assert_select "section.bg-warm-bone"
     assert_select "section.pb-surface-colophon"
+    assert_select '[data-controller="map-embed"]'
+    assert_select "iframe.pb-map-frame"
     assert_includes response.body, "Reserva tu clase gratis"
     assert_select "#delta-orionis" do
       assert_select "h2#delta-orionis-title", text: /¿Buscas un sitio así\s+para tu academia o negocio\?/
